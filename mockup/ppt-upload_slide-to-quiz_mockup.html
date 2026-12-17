@@ -259,16 +259,19 @@ dialog[open]{animation:dlg .16s ease-out}
 .cats button{display:flex;align-items:center;gap:10px;width:100%;height:48px;padding:0 18px;border-radius:8px;font-weight:700;color:var(--gray-60);margin-bottom:4px}
 .cats button[aria-pressed=true]{background:var(--gray-5);color:var(--gray-95)}
 .cats button:hover{color:var(--gray-95)}
+.cats button:disabled,.cats button:disabled:hover{color:var(--gray-30);cursor:default}
 .types{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;align-content:start}
 .types button{display:flex;align-items:center;gap:14px;height:64px;padding:0 16px;border:1px solid var(--gray-20);border-radius:8px;font-weight:700}
 .types button:hover{background:var(--gray-5);border-color:var(--gray-40)}
+.types svg{width:44px;height:40px;margin:0 -4px 0 -6px;flex:none}
 .types i{width:34px;height:26px;border-radius:2px;background:var(--gray-10);position:relative;flex:none}
 .types i::before{content:"";position:absolute;left:5px;right:5px;top:8px;height:3px;border-radius:2px;background:var(--c);box-shadow:0 6px 0 var(--gray-30)}
 .store li{display:flex;justify-content:space-between;gap:12px;padding:16px;border-radius:8px;background:var(--gray-5);margin-bottom:8px}
 .store span{font-size:14px;color:var(--gray-60);letter-spacing:0}
 
 /* 변환 */
-.conv-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:4px 16px;margin-bottom:20px}
+/* 슬라이드를 따라 스크롤해도 진행률은 위에 고정한다 */
+.conv-top{position:sticky;top:0;z-index:2;margin:-4px 0 4px;padding:4px 0 16px;background:var(--white);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:4px 16px}
 .conv-top .name{font-size:14px;line-height:20px;letter-spacing:0;color:var(--gray-60);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .conv-top .num{font-size:14px;line-height:20px;letter-spacing:0;font-variant-numeric:tabular-nums}
 .pbar{grid-column:1/-1;height:8px;border-radius:99px;background:var(--gray-20);overflow:hidden}
@@ -354,6 +357,8 @@ dialog[open]{animation:dlg .16s ease-out}
 .recs h3 .ic{width:18px;height:18px}
 .recs>p{padding:0 8px 8px;font-size:13px;line-height:18px;letter-spacing:0;color:var(--gray-60)}
 .recs .qt{background:var(--white);margin-bottom:4px;align-items:start}
+/* 추천 까닭이 한 줄에 들어가게 글자 칸을 끝까지 넓히고, 선택 표시는 오른쪽 위에 겹쳐 둔다 */
+.recs .qt{position:relative;grid-template-columns:40px minmax(0,1fr)}.recs .qt>.ic{position:absolute;right:8px;top:8px}
 .recs .qt:hover{background:var(--gray-5)}
 .recs .qt[aria-checked=true]{background:var(--white);box-shadow:inset 0 0 0 2px var(--primary-50)}
 .qt em{display:block;font-style:normal;font-size:12px;line-height:16px;letter-spacing:0;font-weight:700;color:var(--primary-50)}
@@ -383,6 +388,14 @@ dialog[open]{animation:dlg .16s ease-out}
 .gst i::after{content:"";display:block;width:40%;height:100%;border-radius:99px;background:var(--primary-50);animation:rd 1.1s ease-in-out infinite alternate}
 .rnb-h .lnk{color:var(--primary-50);font-size:14px;line-height:20px;letter-spacing:0;text-decoration:underline;text-underline-offset:2px;margin-top:6px}
 .rnb-h .pbar{margin-top:12px}
+.md{display:grid;gap:8px;padding:4px}
+.md button{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;width:100%;min-height:96px;padding:16px 12px;border:1px solid var(--gray-20);border-radius:12px;text-align:left}
+.md button:hover:not(:disabled){border-color:var(--primary-50);background:var(--primary-5)}
+.md button:disabled{opacity:.5;cursor:default}
+.md i{width:40px;height:40px;border-radius:10px;background:var(--primary-5);color:var(--primary-50);display:grid;place-items:center}
+.md b{display:block;font-size:15px;line-height:20px;letter-spacing:0;word-break:keep-all}
+.md span span{display:block;margin-top:4px;font-size:13px;line-height:18px;letter-spacing:0;color:var(--gray-60);word-break:keep-all}
+.rnb-h .q-m{display:inline-flex;align-items:center;gap:4px;margin:0 0 8px -4px;min-height:28px;font-size:14px;line-height:20px;letter-spacing:0;color:var(--gray-60)}.rnb-h .q-m .ic{width:18px;height:18px}
 .rnb-h{position:relative}.rnb-h .q-x{position:absolute;right:10px;top:14px}
 .rail{align-items:center}.rail .to-q{width:64px;height:auto;padding:10px 0 8px;justify-items:center;gap:4px;font-size:12px;line-height:16px;font-weight:700;letter-spacing:0;color:var(--primary-50);border-color:var(--primary-50)}
 .rail .to-q:disabled{color:var(--gray-60);border-color:var(--gray-20);background:var(--gray-10);cursor:default}
@@ -427,8 +440,6 @@ dialog[open]{animation:dlg .16s ease-out}
 .nts{display:grid;grid-template-columns:repeat(4,170px);gap:36px;justify-content:center;margin-bottom:28px}
 .nts i{height:170px;background:#FFE57A;box-shadow:0 4px 8px rgb(0 0 0 / .08)}.nts i:nth-child(even){transform:translateY(-16px) rotate(2deg);background:#CFE8FF}.nts i:nth-child(3){background:#D8F5DC;transform:rotate(-2deg)}
 .wbd{height:450px;border:3px dashed var(--gray-40);border-radius:16px;display:grid;place-items:center}
-.ids{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:20px}
-.ids>div{height:380px;padding:20px;border-radius:16px;background:var(--gray-10);display:grid;gap:16px;align-content:start}.ids i{height:130px;border-radius:8px;background:#FFE57A}
 .qz [data-q]{outline:none;border-radius:6px;cursor:text;user-select:text}
 .qz [data-q]:hover{background:rgb(32 76 255 / .08)}
 .qz [data-q]:focus{background:var(--white);box-shadow:0 0 0 4px var(--primary-50)}
@@ -457,7 +468,8 @@ body:has(.home) #toast{top:112px}
 .hm-hero{display:grid;grid-template-columns:minmax(0,860fr) minmax(0,380fr);gap:20px}
 .hm-hero section{position:relative;height:320px;padding:32px 39px;border:1px solid rgb(34 34 34 / .1);border-radius:16px;overflow:hidden}
 .hm-hero h1{font-size:48px;line-height:56px;letter-spacing:-2px}
-.hm-hero h2{font-size:32px;line-height:40px;letter-spacing:-1px}
+.hm-hero section{container-type:inline-size}
+.hm-hero h2{font-size:28px;font-size:min(28px,9.6cqi);line-height:40px;letter-spacing:-1px;white-space:nowrap}
 .hm-hero p{margin-top:8px}
 .hm-hero img{position:absolute}
 .hm-dots{position:absolute;left:39px;bottom:42px;display:flex;gap:8px}
@@ -551,7 +563,7 @@ body:has(.home) #toast{top:112px}
 <script>
 'use strict';
 /* ───────── 1. 아이콘 ───────── */
-const P={
+const P={swap:'<path d="M4 9h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/>',
  media:'<path d="M20 11V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h7M4 16l4-4 4 4"/><circle cx="14.500" cy="8.500" r="1.200"/><circle cx="18" cy="17.500" r="4.500"/><path d="m17 15.700 3 1.800-3 1.800Z" fill="currentColor" stroke-width="1"/>',
  play:'<path d="M6 4v16l14-8Z"/>',pause:'<path d="M8 5v14M16 5v14" stroke-width="3"/>',vol:'<path d="M4 9v6h4l7 5V4L8 9H4Zm15 0v6"/>',mute:'<path d="M4 9v6h4l7 5V4L8 9H4Zm14 0 5 6m0-6-5 6"/>',full:'<path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5M4 4l5 5m11-5-5 5M4 20l5-5m11 5-5-5"/>',
  back:'<path d="M20 12H4m7-7-7 7 7 7"/>',x:'<path d="m5 5 14 14M19 5 5 19"/>',plus:'<path d="M12 4v16M4 12h16"/>',minus:'<path d="M6 12h12"/>',
@@ -631,21 +643,21 @@ function fractionDeck(){ const B=()=>I(150,0,900,675,'paper',['#F1EAFB'],{bg:tru
 
 function weatherLesson(){ return [
  {type:'',els:[BG('#FFF3C4'),I(490,90,220,220,'sun'),T(150,360,900,'계절과 날씨',96,{bold:true,align:'center',color:'#7A4B00'})]},
- {type:'True or False',els:[BG('#FDEFEC'),T(150,130,900,'여름은 겨울보다 낮이 길다.',52,{bold:true,align:'center'}),I(330,420,250,120,'rect',['#FFFFFF',16]),I(620,420,250,120,'rect',['#FFFFFF',16]),T(330,448,250,'O',48,{bold:true,align:'center',color:'#204CFF'}),T(620,448,250,'X',48,{bold:true,align:'center',color:'#DE3412'})],
+ {type:'참/거짓',els:[BG('#FDEFEC'),T(150,130,900,'여름은 겨울보다 낮이 길다.',52,{bold:true,align:'center'}),I(330,420,250,120,'rect',['#FFFFFF',16]),I(620,420,250,120,'rect',['#FFFFFF',16]),T(330,448,250,'O',48,{bold:true,align:'center',color:'#204CFF'}),T(620,448,250,'X',48,{bold:true,align:'center',color:'#DE3412'})],
   src:{mc:mc('여름과 겨울 중 낮이 더 긴 계절은 언제일까요?',['여름','겨울'],0),sa:sa('여름과 겨울 중 낮이 더 긴 계절은 언제일까요?','여름'),fb:fb('여름은 겨울보다 ','이 길다.','낮'),op:sa('여름은 왜 겨울보다 낮이 길까요?','여름에는 해가 더 오래 떠 있기 때문이에요')},
-  talk:[[['mc','견줄 계절 두 가지가 문장에 있어요'],['vt','두 계절 중 하나를 고를 수 있어요']],{os:'나는 낮이 긴 여름이 좋다.',tl:'나는 여름에 낮이 긴 까닭을 설명할 수 있다.',vt:['어느 계절이 더 좋은가요?',['여름','겨울']],bs:'낮이 길면 무엇을 더 할 수 있을까요?',wb:'여름과 겨울의 낮을 그려 보세요.',id:'여름과 겨울의 다른 점을 정리해 보세요.'}]},
+  talk:[[['mc','견줄 계절 두 가지가 문장에 있어요'],['vt','두 계절 중 하나를 고를 수 있어요']],{os:'나는 낮이 긴 여름이 좋다.',tl:'나는 여름에 낮이 긴 까닭을 설명할 수 있다.',vt:['어느 계절이 더 좋은가요?',['여름','겨울']],bs:'낮이 길면 무엇을 더 할 수 있을까요?',wb:'여름과 겨울의 낮을 그려 보세요.'}]},
  {type:'',els:[BG('#DDF1FF'),I(120,170,400,230,'cloud'),I(700,120,340,390,'rain'),T(150,540,900,'구름을 보고 날씨를 맞혀 봐요',48,{bold:true,align:'center'})],
-  src:{pic:[90,100,980,420],mc:mc('오른쪽 그림의 날씨는 어떨까요?',['흐려요','비가 와요'],1),tf:tf('오른쪽 그림은 비가 오는 날씨이다.',0),sa:sa('오른쪽 그림의 날씨는 어떨까요?','비가 와요'),fb:fb('오른쪽 구름에서는 ','가 내려요.','비'),op:sa('구름을 보고 날씨를 맞혀 봐요','오른쪽은 비가 오는 날씨예요')},talk:[[['sa','그림을 보고 답하는 문제가 있어요'],['vt','좋아하는 날씨를 고를 수 있어요']],{vt:['어떤 날씨가 더 좋은가요?',['흐린 날','비 오는 날']],bs:'구름을 보고 무엇을 알 수 있을까요?',wb:'구름에 어울리는 날씨를 그려 보세요.',id:'구름과 날씨를 정리해 보세요.'}]},
+  src:{pic:[90,100,980,420],mc:mc('오른쪽 그림의 날씨는 어떨까요?',['흐려요','비가 와요'],1),tf:tf('오른쪽 그림은 비가 오는 날씨이다.',0),sa:sa('오른쪽 그림의 날씨는 어떨까요?','비가 와요'),fb:fb('오른쪽 구름에서는 ','가 내려요.','비'),op:sa('구름을 보고 날씨를 맞혀 봐요','오른쪽은 비가 오는 날씨예요')},talk:[[['sa','그림을 보고 답하는 문제가 있어요'],['vt','좋아하는 날씨를 고를 수 있어요']],{vt:['어떤 날씨가 더 좋은가요?',['흐린 날','비 오는 날']],bs:'구름을 보고 무엇을 알 수 있을까요?',wb:'구름에 어울리는 날씨를 그려 보세요.'}]},
  {type:'',els:[BG('#E9F3FF'),T(80,60,1040,'장마는 왜 생길까요?',60,{bold:true,color:'#123A66'}),T(80,200,600,'여름이 되면 북쪽의 찬 공기와 남쪽의 따뜻한 공기가 만나요.\n\n두 공기가 만난 곳에 비구름이 생겨 비가 오래 내려요.',38,{color:'#123A66'}),I(760,170,340,390,'rain')],
-  src:{pic:[740,150,380,430],mc:mc('장마는 왜 생길까요?',['찬 공기와 따뜻한 공기가 만나서','바닷물이 차가워져서','바람이 불지 않아서','땅이 뜨거워져서'],0),tf:tf('두 공기가 만난 곳에 비구름이 생겨 비가 오래 내려요.',0),sa:sa('두 공기가 만난 곳에 무엇이 생길까요?','비구름'),fb:fb('두 공기가 만난 곳에 ','이 생겨 비가 오래 내려요.','비구름'),op:sa('장마는 왜 생길까요?','찬 공기와 따뜻한 공기가 만나 비구름이 생기기 때문이에요'),mt:mt(['북쪽','찬 공기'],['남쪽','따뜻한 공기']),sq:sq('장마가 생기는 순서대로 놓아 보세요.',['북쪽의 찬 공기와 남쪽의 따뜻한 공기가 만나요','비구름이 생겨요','비가 오래 내려요'])},talk:[[['sq','일어나는 순서가 적혀 있어요'],['bs','장마철 경험을 나누기 좋아요']],{os:'나는 장마철이 좋다.',tl:'나는 장마가 생기는 까닭을 설명할 수 있다.',bs:'장마철에 겪은 일에는 무엇이 있나요?',wb:'두 공기가 만나는 모습을 그려 보세요.',id:'장마에 대해 알게 된 점을 정리해 보세요.'}]},
- {type:'Document',doc:true,els:[BG('#FFF8E1'),T(80,60,1040,'비 오는 날, 이렇게 해요',56,{bold:true,color:'#6B4A00'}),T(80,200,1040,'1. 밝은색 옷을 입어요\n\n2. 우산을 앞이 보이게 들어요\n\n3. 횡단보도에서 좌우를 살펴요',42,{color:'#6B4A00'})],
-  src:{mc:mc('횡단보도에서는 어떻게 해야 할까요?',['밝은색 옷을 입어요','우산을 앞이 보이게 들어요','좌우를 살펴요'],2),tf:tf('비 오는 날에는 우산을 앞이 보이게 든다.',0),sa:sa('횡단보도에서는 어디를 살펴야 할까요?','좌우'),fb:fb('비 오는 날에는 ',' 옷을 입어요.','밝은색'),op:sa('비 오는 날 안전하게 다니는 방법을 이야기해 보세요.','밝은색 옷을 입고 우산을 앞이 보이게 들어요')},talk:[[['vt','여러 약속 중에서 하나를 고를 수 있어요'],['ad','찬성과 반대로 나뉠 수 있는 주제예요'],['mc','물어볼 내용이 문장에 적혀 있어요']],{ad:'비 오는 날에는 밝은색 옷을 꼭 입어야 한다.',os:'나는 비 오는 날 안전 약속을 잘 지킨다.',tl:'나는 비 오는 날 안전 약속을 잘 지킨다.',vt:['가장 중요한 약속은 무엇인가요?',['밝은색 옷을 입어요','우산을 앞이 보이게 들어요','횡단보도에서 좌우를 살펴요']],bs:'비 오는 날 지킬 약속에는 또 무엇이 있을까요?',wb:'비 오는 날 안전하게 다니는 모습을 그려 보세요.',id:'비 오는 날 지킬 약속을 정리해 보세요.'}]},
- {type:'Multiple Choice',els:[BG('#E6FEEC'),T(100,90,1000,'장마는 어느 계절에 오나요?',52,{bold:true,align:'center'}),...['봄','여름','가을','겨울'].flatMap((t,i)=>[I(120+(i%2)*490,250+(i>>1)*170,470,140,'rect',['#FFFFFF',16]),T(120+(i%2)*490,290+(i>>1)*170,470,t,40,{bold:true,align:'center'})])],
+  src:{pic:[740,150,380,430],mc:mc('장마는 왜 생길까요?',['찬 공기와 따뜻한 공기가 만나서','바닷물이 차가워져서','바람이 불지 않아서','땅이 뜨거워져서'],0),tf:tf('두 공기가 만난 곳에 비구름이 생겨 비가 오래 내려요.',0),sa:sa('두 공기가 만난 곳에 무엇이 생길까요?','비구름'),fb:fb('두 공기가 만난 곳에 ','이 생겨 비가 오래 내려요.','비구름'),op:sa('장마는 왜 생길까요?','찬 공기와 따뜻한 공기가 만나 비구름이 생기기 때문이에요'),mt:mt(['북쪽','찬 공기'],['남쪽','따뜻한 공기']),sq:sq('장마가 생기는 순서대로 놓아 보세요.',['북쪽의 찬 공기와 남쪽의 따뜻한 공기가 만나요','비구름이 생겨요','비가 오래 내려요'])},talk:[[['sq','일어나는 순서가 적혀 있어요'],['bs','장마철 경험을 나누기 좋아요']],{os:'나는 장마철이 좋다.',tl:'나는 장마가 생기는 까닭을 설명할 수 있다.',bs:'장마철에 겪은 일에는 무엇이 있나요?',wb:'두 공기가 만나는 모습을 그려 보세요.'}]},
+ {type:'문서',doc:true,els:[BG('#FFF8E1'),T(80,60,1040,'비 오는 날, 이렇게 해요',56,{bold:true,color:'#6B4A00'}),T(80,200,1040,'1. 밝은색 옷을 입어요\n\n2. 우산을 앞이 보이게 들어요\n\n3. 횡단보도에서 좌우를 살펴요',42,{color:'#6B4A00'})],
+  src:{mc:mc('횡단보도에서는 어떻게 해야 할까요?',['밝은색 옷을 입어요','우산을 앞이 보이게 들어요','좌우를 살펴요'],2),tf:tf('비 오는 날에는 우산을 앞이 보이게 든다.',0),sa:sa('횡단보도에서는 어디를 살펴야 할까요?','좌우'),fb:fb('비 오는 날에는 ',' 옷을 입어요.','밝은색'),op:sa('비 오는 날 안전하게 다니는 방법을 이야기해 보세요.','밝은색 옷을 입고 우산을 앞이 보이게 들어요')},talk:[[['vt','여러 약속 중에서 하나를 고를 수 있어요'],['ad','찬성과 반대로 나뉠 수 있는 주제예요'],['mc','물어볼 내용이 문장에 적혀 있어요']],{ad:'비 오는 날에는 밝은색 옷을 꼭 입어야 한다.',os:'나는 비 오는 날 안전 약속을 잘 지킨다.',tl:'나는 비 오는 날 안전 약속을 잘 지킨다.',vt:['가장 중요한 약속은 무엇인가요?',['밝은색 옷을 입어요','우산을 앞이 보이게 들어요','횡단보도에서 좌우를 살펴요']],bs:'비 오는 날 지킬 약속에는 또 무엇이 있을까요?',wb:'비 오는 날 안전하게 다니는 모습을 그려 보세요.'}]},
+ {type:'객관식',els:[BG('#E6FEEC'),T(100,90,1000,'장마는 어느 계절에 오나요?',52,{bold:true,align:'center'}),...['봄','여름','가을','겨울'].flatMap((t,i)=>[I(120+(i%2)*490,250+(i>>1)*170,470,140,'rect',['#FFFFFF',16]),T(120+(i%2)*490,290+(i>>1)*170,470,t,40,{bold:true,align:'center'})])],
   src:{tf:tf('장마는 여름에 온다.',0),sa:sa('장마는 어느 계절에 오나요?','여름'),fb:fb('장마는 ','에 와요.','여름'),op:sa('장마는 어느 계절에 오나요?','여름이에요'),sq:sq('계절을 순서대로 놓아 보세요.',['봄','여름','가을','겨울'])},
-  talk:[[['sa','보기 없이 답을 떠올리게 할 수 있어요'],['sq','네 계절이 차례로 이어져요']],{os:'나는 장마가 오는 여름이 좋다.',tl:'나는 장마가 오는 계절을 알고 있다.',vt:['장마는 어느 계절에 오나요?',['봄','여름','가을','겨울']],bs:'장마가 오면 무엇이 달라질까요?',wb:'장마철의 모습을 그려 보세요.',id:'계절마다 다른 날씨를 정리해 보세요.'}]},
- {type:'Brainstorming',els:[BG('#F1ECFA'),T(100,120,1000,'비 오는 날 하면 좋은 일은?',52,{bold:true,align:'center'}),I(200,290,240,200,'note'),I(480,290,240,200,'note'),I(760,290,240,200,'note')],
+  talk:[[['sa','보기 없이 답을 떠올리게 할 수 있어요'],['sq','네 계절이 차례로 이어져요']],{os:'나는 장마가 오는 여름이 좋다.',tl:'나는 장마가 오는 계절을 알고 있다.',vt:['장마는 어느 계절에 오나요?',['봄','여름','가을','겨울']],bs:'장마가 오면 무엇이 달라질까요?',wb:'장마철의 모습을 그려 보세요.'}]},
+ {type:'브레인스토밍',els:[BG('#F1ECFA'),T(100,120,1000,'비 오는 날 하면 좋은 일은?',52,{bold:true,align:'center'}),I(200,290,240,200,'note'),I(480,290,240,200,'note'),I(760,290,240,200,'note')],
   src:{op:sa('비 오는 날 하면 좋은 일은?','집에서 책을 읽어요')},
-  talk:[[['wb','그림으로 나타내기 좋은 내용이에요'],['id','나온 생각을 정리하기 좋아요']],{ad:'비 오는 날에는 집에 있는 것이 좋다.',os:'나는 비 오는 날이 좋다.',wb:'비 오는 날 하면 좋은 일을 그려 보세요.',id:'비 오는 날 하면 좋은 일을 정리해 보세요.'}]}
+  talk:[[['wb','그림으로 나타내기 좋은 내용이에요']],{ad:'비 오는 날에는 집에 있는 것이 좋다.',os:'나는 비 오는 날이 좋다.',wb:'비 오는 날 하면 좋은 일을 그려 보세요.'}]}
 ];}
 const withIds=a=>a.map(s=>({...s,id:id('a'),els:s.els.map(e=>({...e,id:id('e')}))}));
 
@@ -671,7 +683,7 @@ const cur=()=>S.acts.find(a=>a.id===S.sel), curEl=()=>cur()?.els.find(e=>e.id===
 function start(kind){
  stopJob();$$('dialog[open]').forEach(d=>d.close());if($('#toast').matches(':popover-open'))$('#toast').hidePopover();
  Object.assign(S,{title:'',acts:[],sel:null,el:null,edit:false,undo:[],redo:[],result:null,tip:null,tipSeen:new Set(),newSeen:false,err:null,job:null,busy:false,trail:[]});
- S.grid=false;S.pk=new Set();S.gt=null;S.gl=null;if(S.batch)clearTimeout(S.batch.timer);S.batch=null;
+ S.grid=false;S.pk=new Set();S.gt=S.gm=null;S.gl=null;if(S.batch)clearTimeout(S.batch.timer);S.batch=null;
  S.home=kind==='home';
  if(!S.home&&kind!=='new'){const n={five:7,n95:95,n100:100}[kind];let a=[];while(a.length<n)a=a.concat(withIds(weatherLesson().map(x=>{if(x.talk){talk(x.src,...x.talk);delete x.talk}return x})));S.acts=a.slice(0,n);S.title='계절과 날씨';S.sel=S.acts[kind==='five'?3:0].id}
  S.base=content();render();
@@ -694,21 +706,21 @@ const him=(k,w,h,s='')=>`<img src="${HIMG[k]}" width="${w}" height="${h}" alt=""
 const STACK='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4zM5 6h14M7 3h10"/></svg>';
 function drawHome(){
  const st=(n,c,h,x='')=>`<button class="${c}" data-a="stub" data-n="${esc(n)}" ${x}>${h}</button>`;
- const sub=[['ELA',0],['Mathematics',2],['Science',6],['Biology',0],['Chemistry',0],['Physics',0],['Earth',0],['ALL']];
- const th=['My first Korean Step','Understand the place value system.','Reason with shapes and their attributes.','UNESCO World Heritage Trip'];
- const rows=[['Space Systems: Stars and the Solar System',6,"Let's explore the Moon and the Solar System and discover the wonders of space!",'Science',[['What does the Moon look like?',22],['Why does the Moon’s shape change?',11],['How does Earth move in space?',11]]],
-  ['Brain Snacks - Quick Quiz',3,'Bring most interactive brainstorming to your classroom!','Cross-Disciplinary',[['Getting to Know You!',10],['Would You Rather?',8],['Can AI Be Your Teacher?',12]]]];
+ const sub=[['영어',0],['수학',2],['과학',6],['생물',0],['화학',0],['물리',0],['지구과학',0],['전체']];
+ const th=['나의 첫 번째 한국어 첫걸음','자릿값의 원리를 이해해요','도형의 성질을 추론해요','유네스코 세계유산 여행'];
+ const rows=[['우주의 체계: 별과 태양계',6,'달과 태양계를 탐험하며 우주의 신비를 발견해봐요!','과학',[['달은 어떻게 생겼나요?',22],['달의 모양은 왜 변할까요?',11],['지구는 우주에서 어떻게 움직이나요?',11]]],
+  ['두뇌 간식 - 깜짝 퀴즈',3,'모두가 참여하는 브레인스토밍을 교실에서 시작해 보세요!','통합 교과',[['서로 알아가요!',10],['둘 중 하나만 고른다면?',8],['AI가 선생님이 될 수 있을까요?',12]]]];
  $('#app').innerHTML=`<div class="home"><header class="gnb"><span class="gnb-logo"><img src="${HIMG.logo}" width="142" height="32" alt="LumiTeach"></span>
- <nav class="gnb-menu" aria-label="메인 메뉴"><button data-a="home-top" aria-current="page">Home</button>${st('Curriculum이','','Curriculum')}${st('Class가','','Class')}${st('My Storage가','','My Storage')}<button class="cap first" data-a="create">Create${him('create',34,34)}</button>${st('Start Teaching이','cap',`Start Teaching${him('teach',34,34)}`)}</nav>
+ <nav class="gnb-menu" aria-label="메인 메뉴"><button data-a="home-top" aria-current="page">홈</button>${st('커리큘럼이','','커리큘럼')}${st('탐색이','','탐색')}${st('학급 관리가','','학급 관리')}${st('나의 드라이브가','','나의 드라이브')}<button class="cap first" data-a="create">만들기${him('create',34,34)}</button>${st('수업 시작이','cap',`수업 시작${him('teach',34,34)}`)}</nav>
  ${st('사용자 메뉴가','gnb-me','<b>Y</b><i></i>','aria-label="사용자 메뉴"')}</header>
- <main class="hm"><div class="hm-hero"><section style="background:var(--g-light-yellow)"><h1>Simplify Lesson Prep!</h1><p style="color:var(--gray-60);font-weight:600">Quickly find curriculum-aligned lessons</p>${him('hero',208,210,'right:57px;top:55px')}<div class="hm-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div></section>
- <section style="background:#FDEEE5"><h2>Start with<br>LumiTeach ✨</h2><p>Get started in 3 minutes!</p>${him('start',100,98,'right:43px;bottom:47px')}${st('소개 화면이','hm-look','Look around →')}</section></div>
- <ul class="hm-sub">${sub.map(([n,c],i)=>`<li>${st(n+' 화면이','',`${n}${c===undefined?'':`<small>${c} lessons</small>`}${him('sub'+i,68,54)}`)}</li>`).join('')}</ul>
- <h2 class="hm-h">Engaging, curriculum-aligned lesson themes</h2>
- <ul class="hm-th">${th.map((n,i)=>`<li>${st('수업 주제가','card',`<span class="hm-pic">${him('th'+i,300,300,'height:auto')}</span><span class="hm-n">${STACK}1 lessons</span><span class="hm-t">${n}</span>`)}</li>`).join('')}</ul>
- <h2 class="hm-h">Student Favorites! Let's Dive to Explore!</h2>
- ${rows.map(([t,n,d,s,l],r)=>`<div class="hm-row"><div><span class="hm-n">${STACK}${n} lessons</span><h3 class="hm-t">${t}</h3><p>${d}</p>${st('수업 묶음이','btn btn-48 btn-line','View more')}</div>${l.map(([a,c],i)=>`<div class="hm-ls"><div class="hm-pic">${him(`ls${r}${i}`,300,169,'height:auto')}${!r&&i===2?st('다음 목록이','hm-next','<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>','aria-label="다음"'):''}</div><b>${a}</b><small>${c} Activity(ies) • ${s}</small></div>`).join('')}</div>`).join('')}
- </main>${st('Help Center가','hm-chat',him('chat',60,60),'aria-label="Help Center"')}</div>`}
+ <main class="hm"><div class="hm-hero"><section style="background:var(--g-light-yellow)"><h1>수업 준비를 간편하게!</h1><p style="color:var(--gray-60);font-weight:600">교육과정에 맞는 수업을 빠르게 찾아보세요</p>${him('hero',208,210,'right:57px;top:55px')}<div class="hm-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div></section>
+ <section style="background:#FDEEE5"><h2>LumiTeach 시작하기 ✨</h2><p>3분이면 시작할 수 있어요!</p>${him('start',100,98,'right:43px;bottom:47px')}${st('소개 화면이','hm-look','둘러보기 →')}</section></div>
+ <ul class="hm-sub">${sub.map(([n,c],i)=>`<li>${st(n+' 화면이','',`${n}${c===undefined?'':`<small>수업 ${c}개</small>`}${him('sub'+i,68,54)}`)}</li>`).join('')}</ul>
+ <h2 class="hm-h">교육과정에 맞는 흥미로운 수업 주제</h2>
+ <ul class="hm-th">${th.map((n,i)=>`<li>${st('수업 주제가','card',`<span class="hm-pic">${him('th'+i,300,300,'height:auto')}</span><span class="hm-n">${STACK}수업 1개</span><span class="hm-t">${n}</span>`)}</li>`).join('')}</ul>
+ <h2 class="hm-h">학생들이 좋아하는 수업! 함께 탐험해요!</h2>
+ ${rows.map(([t,n,d,s,l],r)=>`<div class="hm-row"><div><span class="hm-n">${STACK}수업 ${n}개</span><h3 class="hm-t">${t}</h3><p>${d}</p>${st('수업 묶음이','btn btn-48 btn-line','더 보기')}</div>${l.map(([a,c],i)=>`<div class="hm-ls"><div class="hm-pic">${him(`ls${r}${i}`,300,169,'height:auto')}${!r&&i===2?st('다음 목록이','hm-next','<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>','aria-label="다음"'):''}</div><b>${a}</b><small>활동 ${c}개 • ${s}</small></div>`).join('')}</div>`).join('')}
+ </main>${st('헬프 센터가','hm-chat',him('chat',60,60),'aria-label="헬프 센터"')}</div>`}
 
 /* ───────── 4. 그리기 ───────── */
 const FONT={Pretendard:'"Pretendard Variable","Pretendard"','Inter':'Inter,"Pretendard Variable"','Noto Sans':'"Noto Sans","Pretendard Variable"',Charm:'Charm,"Pretendard Variable"',Playfair:'Playfair,"Pretendard Variable"',Anton:'Anton,"Pretendard Variable"'};
@@ -742,7 +754,7 @@ function pptCard(where){const r=room(),e=S.err;return `<section class="ppt" aria
  <div class="rules">${r<=30?`<p class="left">지금 ${r}장까지 더 넣을 수 있어요</p>`:''}<p>PPT(ppt, pptx)·PDF 파일 · 최대 100MB · 최대 100장</p><p>암호가 걸린 파일은 올릴 수 없어요</p></div>`}
  </div>${ILLU}</div></section>`}
 const errBox=e=>`<div class="err" role="alert">${ic('warn')}<div>${e.file?`<small>${esc(e.file)}</small>`:''}<strong>${esc(e.msg)}</strong>${e.more?`<span>${esc(e.more)}</span>`:''}${e.btns?`<div>${e.btns.map(([a,t,c])=>`<button class="btn btn-40 ${c||'btn-line'}" data-a="${a}">${t}</button>`).join('')}</div>`:''}</div></div>`;
-const opts=where=>`<div class="opts"><button class="opt" data-a="add">${ic('plus')}<b>직접 만들기</b><span>General·퀴즈·토론 등 활동을 골라 직접 만들어요</span></button><button class="opt ai" data-a="ai">${ic('ai')}<b>With AI</b><span>${where==='modal'?'자료나 주제를 주면 AI가 활동을 만들어 더해요':'자료나 주제를 주면 AI가 새 레슨을 만들어요'}</span></button></div>`;
+const opts=where=>`<div class="opts"><button class="opt" data-a="add">${ic('plus')}<b>직접 만들기</b><span>일반·퀴즈·토론 등 활동을 골라 직접 만들어요</span></button><button class="opt ai" data-a="ai">${ic('ai')}<b>With AI</b><span>${where==='modal'?'자료나 주제를 주면 AI가 활동을 만들어 더해요':'자료나 주제를 주면 AI가 새 레슨을 만들어요'}</span></button></div>`;
 
 function render(){
  const empty=!S.acts.length;document.body.classList.toggle('is-new',empty);
@@ -750,8 +762,8 @@ function render(){
  $('#app').innerHTML=`<header class="head"><button class="back" data-a="back" aria-label="뒤로">${ic('back')}</button>
  <input class="title-in" id="title" aria-label="레슨 제목" placeholder="제목 없는 수업" value="${esc(S.title)}"><span class="saved" title="저장됨">${ic('cloud')}</span>
  <div class="head-r">${empty?'':`<button class="icon-btn" id="undo" data-a="undo" aria-label="실행 취소">${ic('undo')}</button><button class="icon-btn" id="redo" data-a="redo" aria-label="다시 실행">${ic('redo')}</button>
- <button class="btn btn-48 btn-line hide-m" data-a="stub" data-n="Preview가">Preview ${ic('eye')}</button><button class="btn btn-48 btn-line split hide-m" data-a="stub" data-n="Self Study가">Self Study<i></i>${ic('down')}</button>`}
- <button class="btn btn-48 btn-primary split" data-a="teach" ${empty?'disabled':''}>Start Teaching<i></i>${ic('down')}</button></div></header>
+ <button class="btn btn-48 btn-line hide-m" data-a="stub" data-n="미리보기가">미리보기 ${ic('eye')}</button><button class="btn btn-48 btn-line split hide-m" data-a="stub" data-n="자율학습이">자율학습<i></i>${ic('down')}</button>`}
+ <button class="btn btn-48 btn-primary split" data-a="teach" ${empty?'disabled':''}>수업 시작<i></i>${ic('down')}</button></div></header>
  ${empty?`<main class="body is-empty"><div class="empty" id="emptyzone"><div class="empty-in"><h1>새 레슨을 어떻게 시작할까요?</h1>${pptCard('empty')}${opts('empty')}</div></div></main>`
  :S.grid?`<main class="body is-grid"><div class="work"><section class="gv" aria-label="Grid View"><div class="gv-top" id="gv-top"></div><div class="gv-b" id="gv"></div></section><div id="side-slot" style="display:contents"></div></div></main>`
  :`<main class="body"><nav class="list" aria-label="액티비티 목록"><div class="list-top"><button class="btn btn-40 btn-line" data-a="open-add" ${room()<=0?'aria-disabled="true"':''}>${ic('plus')}추가하기</button></div><div class="acts" id="acts"></div><button class="grid-view" data-a="grid">${ic('grid')}Grid View</button></nav>
@@ -760,7 +772,7 @@ function render(){
  syncHist();
 }
 function drawList(just){const box=$('#acts'),top=box.scrollTop;
- box.innerHTML=S.acts.map((a,i)=>`<div class="act ${a.id===S.sel?'on':''} ${just?.includes(a.id)?'just-in':''}" data-id="${a.id}"><div class="act-meta"><span>${i+1}</span><b>${a.type}</b></div><button class="thumb" data-a="select" aria-label="${i+1}번 액티비티 ${a.type||'General'}" ${a.id===S.sel?'aria-current="true"':''}>${mini(a,208)}</button><button class="act-more" data-a="more" aria-label="${i+1}번 액티비티 메뉴">${ic('dots')}</button></div>`).join('');
+ box.innerHTML=S.acts.map((a,i)=>`<div class="act ${a.id===S.sel?'on':''} ${just?.includes(a.id)?'just-in':''}" data-id="${a.id}"><div class="act-meta"><span>${i+1}</span><b>${a.type}</b></div><button class="thumb" data-a="select" aria-label="${i+1}번 액티비티 ${a.type||'일반'}" ${a.id===S.sel?'aria-current="true"':''}>${mini(a,208)}</button><button class="act-more" data-a="more" aria-label="${i+1}번 액티비티 메뉴">${ic('dots')}</button></div>`).join('');
  fitThumbs(box);box.scrollTop=top;$('.act.on',box)?.scrollIntoView({block:'nearest'})}
 function redrawThumb(a){$$(`[data-id="${a.id}"] .thumb, [data-th="${a.id}"]`).forEach(t=>{t.innerHTML=mini(a,208);fitThumbs(t.parentElement)})}
 let scale=1;
@@ -787,33 +799,66 @@ function drawResult(){const s=$('#rdlg'),R=S.result;if(!R){if(s.open)s.close();r
  fitThumbs(s);if($('.result-body'))$('.result-body').scrollTop=keep}
 
 /* ───────── 슬라이드를 퀴즈로 바꾸기 ───────── */
-const pg=(b)=>`<svg viewBox="0 0 40 32" aria-hidden="true"><rect x=".5" y=".5" width="39" height="31" rx="4" fill="#fff" stroke="#DADBDD"/>${b}</svg>`,bx=(x,y,w,h,c='#B9BBBE')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.500" fill="${c}"/>`,hd=bx(9,5,22,3,'#5F6166'),GR='#08C431';
+/* 활동 아이콘. 실제 서비스의 활동 추가 창 모양을 따라 그렸고, 활동 추가 창과 오른쪽 패널이 함께 쓴다 */
+const ICON=(()=>{
+ const B='#287DAB',G='#4BC530',P='#F134C2',S='#46C9FF',O='#F35806',Y='#FDE01F',L='#DADBDD',D='#B9BBBF',N='#991C73',W='#fff';
+ const r=(x,y,w,h,f,q=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`,c=(x,y,q,f)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${f}"/>`,f=(d,k)=>`<path d="${d}" fill="${k}"/>`,
+  l=(d,k,w)=>`<path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,h=(x,X,y,k,w=3)=>l(`M${x+w/2} ${y}H${X-w/2}`,k,w),
+  im=(x,y,w,t)=>r(x,y,w,t,'#EDEEEF')+c(x+w*.24,y+t*.31,Math.min(w,t)*.135,O)+f(`M${x+w*.09} ${y+t*.9}l${w*.19}-${t*.26} ${w*.09} ${t*.12} ${w*.24}-${t*.3} ${w*.31} ${t*.44}Z`,G);
+ const thumb=(a,b)=>r(4,18.5,4,8,b)+f('M8.500 19.500 12 12q3.500 0 2.500 5h4.500q1.200 0 1 1.500l-1.500 7.500q-.4 1.700-2 1.700h-8Z',a);
+ const X={'텍스트만':r(5,5.5,33,26,'#EDEEEF')+h(10,34,15.5,B)+h(15,29,22,B),
+  '텍스트 & 텍스트':r(5,5.5,33,26,'#EDEEEF')+h(10,34,12,B)+h(14,30,19,D)+h(10,34,25.5,D),
+  '이미지':im(5,5.5,33,26),
+  '텍스트 위':h(7,37,5.5,B)+h(9,35,11.5,L)+im(7,16,30,18),
+  '이미지 가운데':h(7,37,5.5,B)+im(7,10,30,18)+h(9,35,32.5,L),
+  '이미지 위':im(7,4,30,18)+h(7,37,26.5,B,3.5)+h(9,35,32.5,L),
+  '이미지 왼쪽':h(5,38.5,7.5,B)+im(5,12,20,20)+[15.5,21.5,27.5].map(y=>h(27,38.5,y,L)).join(''),
+  '이미지 오른쪽':h(5,38.5,7.5,B)+im(18.5,12,20,20)+[15.5,21.5,27.5].map(y=>h(5,16.5,y,L)).join(''),
+  '빈 칸':f('M15 6h23v26H5V16.500h10Z','#EDEEEF')+f('M15 6v10.500H5Z',B),
+  '웹 뷰어':c(22,20,12.5,G)+'<path d="M9 20h26M22 7v26" stroke="#fff" stroke-width="1.600"/><ellipse cx="22" cy="20" rx="6.500" ry="13" fill="none" stroke="#fff" stroke-width="1.600"/>'+f('m29.500 23.500 10.500 4.500-4.600 1.800-2.600 4.700Z',P),
+  '유튜브':r(8,11,27.5,18.5,'#F22435',4)+f('m19 16.500 6.500 3.700-6.500 3.700Z',W),
+  '문서':f('M19 5h12a3 3 0 0 1 3 3v24a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3V14Z',S)+f('M20.500 8v8.500h-8Z',B)+h(18.5,29,21.5,W)+h(15,29,28.5,W),
+  '사운드':f('M7 13.500h7l9.500-5.500v24L14 26.500H7Z',P)+l('M27.500 16.500q3.500 3.500 0 7',G,3)+l('M32.500 12.500q6 7.500 0 15',G,3)};
+ const Q={tf:`<circle cx="13.400" cy="20" r="5.600" fill="none" stroke="${S}" stroke-width="3.800"/>`+l('m24.500 15.500 9.500 9.500m0-9.500-9.500 9.500',P,4),
+  mc:r(9,7,10.5,11,P)+r(9,22,10.5,11,S)+r(22.5,22,11.5,11,G)+l('m24 13.500 3.300 3.300 6.200-7',S,3),
+  sa:'<ellipse cx="21" cy="19.500" rx="14" ry="13" fill="'+S+'"/>'+f('M26 31.500 34.500 33 32.500 25Z',S)+h(13.5,29.5,16,W,2.4)+h(13.5,24.5,22.5,W,2.4),
+  fb:r(5,15,10,10,G)+r(16,15,10,10,G)+l('M29.600 16.800c.2-3.900 6.800-3.700 6.600.1-.1 2.400-3.200 2.300-3.200 4.700','#206218',2.4)+c(33,25,1.5,'#206218'),
+  mt:l('M13.500 12.500l15 15',S,3)+c(13.5,12.5,5.8,O)+c(28.5,27.5,6,P),
+  op:`<rect x="6.500" y="11.500" width="20" height="20" rx=".5" fill="none" stroke="${S}" stroke-width="3"/>`+h(12,19,26,B,2.6)+f('M17.500 27.500 20 20.500l9-9.500 4.500 4.500-9 9.500Z',P)+f('m29 11 3.500-3.500 4.500 4.500-3.500 3.500Z',N),
+  sq:l('M11.500 10H9v18',P,3)+f('M5.200 27h7.600L9 35Z',P)+r(16,8,12,6,G)+r(16,18,17,6,S)+r(16,28,22,6.5,G),
+  st:r(8,8.5,10,11,G)+r(8,23.5,10,11,G)+r(20.4,7,3.2,28,'#1F4BFF',.5)+c(31,13.8,5.8,S)+c(31,27.8,5.8,S),
+  ad:thumb(S,B)+`<g transform="rotate(180 21 20)">${thumb(P,N)}</g>`,
+  os:c(9.2,20,5,S)+c(20.7,20,5,P)+c(32.2,20,5,S)+l('m18.700 20 1.500 1.500 2.700-2.800',W,1.3),
+  tl:r(12,3.5,18,33,'#222',1.5)+c(21,10,4,P)+c(21,20,4,Y)+c(21,30,4,G),
+  vt:h(7,35,31,S,3.2)+`<g transform="rotate(13 21 18)">${r(12,9,18,18,O)}${l('m17 18 3 3.200 5.500-5.700',W,2.8)}</g>`,
+  bs:f('M15.500 28.500h11q-1 6.500-5.500 6.500t-5.500-6.500Z',S)+c(21,17,12,Y)+f('m22.500 11.500-5 6.500h3l-1 5 5-6.500h-3Z',O),
+  wb:r(6,8,30,19.5,Y,2)+r(24,22.5,8.5,4,W)+h(5,37,28,G,2.2)+l('m10.500 28-1 4m22-4 1 4',G,2.6)};
+ const o={};for(const k in X)o[k]=`<svg viewBox="0 0 44 40" aria-hidden="true">${X[k]}</svg>`;for(const k in Q)o[k]=`<svg viewBox="0 0 44 40" aria-hidden="true">${Q[k]}</svg>`;return o})();
 const QT={
- mc:['Multiple Choice','보기 중에서 정답을 골라요',pg(hd+bx(5,16,6,10)+bx(13,16,6,10,GR)+bx(21,16,6,10)+bx(29,16,6,10)),{q:'문제',c:'보기',a:'정답'}],
- tf:['True or False','맞는지 틀린지 골라요',pg(hd+bx(6,14,13,12,GR)+bx(21,14,13,12)),{q:'문제',a:'정답'}],
- sa:['Short Answer','답을 짧게 써요',pg(hd+bx(6,18,28,8,GR)),{q:'문제',a:'정답'}],
- fb:['Fill in the Blank','문장의 빈칸을 채워요',pg(bx(5,11,9,3,'#5F6166')+bx(16,9,9,6,GR)+bx(27,11,8,3,'#5F6166')+bx(5,20,18,3)),{q:'문제',a:'정답'}],
- mt:['Matching','관계있는 것끼리 이어요',pg(bx(5,7,11,7)+bx(5,18,11,7)+bx(24,7,11,7)+bx(24,18,11,7)+'<path d="M16 10.500 24 21.500M16 21.500l8-11" stroke="#08C431" stroke-width="1.600"/>'),{q:'문제',c:'항목',a:'짝'}],
- op:['Open-Ended','생각을 자유롭게 써요',pg(hd+'<rect x="6" y="13" width="28" height="14" rx="2" fill="none" stroke="#B9BBBE"/>'+bx(9,17,16,2)+bx(9,21,10,2)),{q:'문제',a:'예시 답안'}],
- sq:['Sequencing','순서대로 놓아요',pg(bx(4,11,8,11,GR)+bx(16,11,8,11,GR)+bx(28,11,8,11,GR)+'<path d="M12.500 16.500h3m9 0h3" stroke="#5F6166" stroke-width="1.500"/>'),{q:'문제',c:'항목',a:'순서'}],
- st:['Sorting','기준에 따라 나눠요',pg('<rect x="4" y="6" width="15" height="20" rx="2" fill="none" stroke="#B9BBBE"/><rect x="21" y="6" width="15" height="20" rx="2" fill="none" stroke="#B9BBBE"/>'+bx(7,10,9,4,GR)+bx(7,17,9,4,GR)+bx(24,10,9,4,GR)),{q:'문제',c:'항목',a:'분류'}],
- ad:['Agree/Disagree','찬성과 반대로 나눠 이야기해요',pg(hd+bx(6,14,13,12,GR)+bx(21,14,13,12,'#F0563A')),{q:'주제',c:'선택지'}],
- os:['Opinion Scale','생각의 정도를 5단계로 골라요',pg(hd+'<path d="M7 20h26" stroke="#B9BBBE" stroke-width="1.600"/>'+[7,13.5,20,26.5,33].map((x,i)=>`<circle cx="${x}" cy="20" r="2.600" fill="${i===3?GR:'#B9BBBE'}"/>`).join('')),{q:'주제',c:'단계'}],
- tl:['Traffic Light','신호등 색으로 의견을 나타내요',pg(hd+['#08C431','#FFC21A','#F0563A'].map((c,i)=>`<circle cx="${10+i*10}" cy="20" r="4" fill="${c}"/>`).join('')),{q:'주제',c:'선택지'}],
- vt:['Vote','보기 중 하나에 투표해요',pg(bx(6,20,6,7)+bx(14,13,6,14,GR)+bx(22,17,6,10)+bx(30,22,4,5)+hd),{q:'주제',c:'선택지'}],
- bs:['Brainstorming','여러 생각을 자유롭게 모아요',pg(hd+bx(5,13,8,8,'#FFE57A')+bx(16,17,8,8,'#FFE57A')+bx(27,13,8,8,'#FFE57A')),{q:'질문'}],
- wb:['Whiteboard','자유롭게 그리고 써요',pg(hd+'<rect x="5" y="12" width="30" height="15" rx="2" fill="none" stroke="#B9BBBE"/><path d="M9 22c4-8 6 4 10-2s6 2 10-3" stroke="#08C431" stroke-width="1.800" fill="none" stroke-linecap="round"/>'),{q:'주제'}],
- id:['Ideas','아이디어를 정리해요',pg(hd+[5,15.500,26].map(x=>bx(x,12,9,15,'#EDEEEF')+bx(x+1.500,14,6,4,'#FFE57A')).join('')),{q:'주제'}]
+ mc:['객관식','보기 중에서 정답을 골라요',ICON.mc,{q:'문제',c:'보기',a:'정답'}],
+ tf:['참/거짓','맞는지 틀린지 골라요',ICON.tf,{q:'문제',a:'정답'}],
+ sa:['단답형','답을 짧게 써요',ICON.sa,{q:'문제',a:'정답'}],
+ fb:['빈칸 채우기','문장의 빈칸을 채워요',ICON.fb,{q:'문제',a:'정답'}],
+ mt:['연결하기','관계있는 것끼리 이어요',ICON.mt,{q:'문제',c:'항목',a:'짝'}],
+ op:['서술형','생각을 자유롭게 써요',ICON.op,{q:'문제',a:'예시 답안'}],
+ sq:['순서 맞추기','순서대로 놓아요',ICON.sq,{q:'문제',c:'항목',a:'순서'}],
+ st:['분류하기','기준에 따라 나눠요',ICON.st,{q:'문제',c:'항목',a:'분류'}],
+ ad:['찬성/반대','찬성과 반대로 나눠 이야기해요',ICON.ad,{q:'주제',c:'선택지'}],
+ os:['의견 척도','생각의 정도를 5단계로 골라요',ICON.os,{q:'주제',c:'단계'}],
+ tl:['신호등','신호등 색으로 의견을 나타내요',ICON.tl,{q:'주제',c:'선택지'}],
+ vt:['투표','보기 중 하나에 투표해요',ICON.vt,{q:'주제',c:'선택지'}],
+ bs:['브레인스토밍','여러 생각을 자유롭게 모아요',ICON.bs,{q:'질문'}],
+ wb:['화이트보드','자유롭게 그리고 써요',ICON.wb,{q:'주제'}]
 };
-const KIND3=[['퀴즈',['mc','tf','sa','fb','mt','op','sq','st']],['토론',['ad','os','tl','vt']],['아이디어 보드',['bs','wb','id']]],kindOf=t=>KIND3.find(g=>g[1].includes(t))[0],isQuiz=t=>kindOf(t)==='퀴즈';
-/* 유형 15종을 세 묶음의 아코디언으로 보여 준다. 묶음은 따로 여닫고, 접혀 있어도 고른 유형 이름이 보인다. row(유형, 정보) => 버튼 */
+const KIND3=[['퀴즈',['mc','tf','sa','fb','mt','op','sq','st']],['토론',['ad','os','tl','vt']],['아이디어 보드',['bs','wb']]],kindOf=t=>KIND3.find(g=>g[1].includes(t))[0],isQuiz=t=>kindOf(t)==='퀴즈';
+/* 유형 14종을 세 묶음의 아코디언으로 보여 준다. 묶음은 따로 여닫고, 접혀 있어도 고른 유형 이름이 보인다. row(유형, 정보) => 버튼 */
 S.acc=new Set();
 const typeList=(row,pick)=>KIND3.map(([n,l],i)=>{const on=S.acc.has(i);return `<section class="qg"><h3><button class="acc" data-a="acc" data-v="${i}" aria-expanded="${on}" aria-controls="acc-${i}"><b>${n}</b><span>${l.includes(pick)?QT[pick][0]:l.length+'종'}</span>${ic('down')}</button></h3><div id="acc-${i}" role="radiogroup" aria-label="${n}" ${on?'':'hidden'}>${l.map(k=>row(k,QT[k])).join('')}</div></section>`}).join('');
 const NEED={mc:'정답을 정할 수 있는 내용',tf:'정답을 정할 수 있는 내용',sa:'정답을 정할 수 있는 내용',fb:'정답을 정할 수 있는 내용',mt:'서로 짝이 되는 내용',sq:'순서가 있는 내용',st:'두 무리로 나눌 수 있는 내용',ad:'의견이 나뉠 수 있는 내용',os:'의견이 나뉠 수 있는 내용',tl:'의견이 나뉠 수 있는 내용',vt:'고를 거리가 여러 개인 내용'};
 /* 토론·아이디어 보드 예시와 슬라이드별 추천. rec: [유형, 추천하는 까닭] */
 const talk=(src,rec,o)=>{const C={ad:['Agree','Disagree'],os:['Strongly Disagree','Disagree','Neutral','Agree','Strongly Agree'],tl:['Agree','Neutral','Disagree']};
  for(const k in o)src[k]=Array.isArray(o[k])?{q:o[k][0],c:o[k][1]}:{q:o[k],...(C[k]?{c:[...C[k]]}:{})};src.rec=rec;return src};
-/* 적힌 질문·문장·보기는 그대로 쓴다. Multiple Choice는 쓸 보기가 2개보다 적을 때만 새로 만들어 4개를 채운다. Vote 선택지는 만들지 않는다 */
+/* 적힌 질문·문장·보기는 그대로 쓴다. 객관식은 쓸 보기가 2개보다 적을 때만 새로 만들어 4개를 채운다. 투표 선택지는 만들지 않는다 */
 /* 예시 결과. ai: AI가 새로 만든 부분(생략하면 전부). pic: 슬라이드에서 잘라 넣을 그림 영역 */
 const mc=(q,c,a,o)=>({q,c,a,...o}),tf=(q,a)=>({q,a}),sa=(q,a,o)=>({q,a,...o}),fb=(x,y,a)=>({q:[x,y],a}),mt=(...p)=>({q:'관계있는 것끼리 이어 보세요.',p}),sq=(q,c,o)=>({q,c,...o}),st=(q,...g)=>({q,g:g.map(([n,i])=>({n,i}))});
 const WATER=[null,null,
@@ -835,23 +880,23 @@ const FRAC=[null,
  {pic:[200,170,800,320],mc:mc('색칠한 부분은 얼마일까요?',['2/3','3/4'],0,{pic:[200,170,340,320]}),tf:tf('오른쪽 그림에서 색칠한 부분은 3/4이다.',0),sa:sa('색칠한 부분은 얼마일까요?','2/3',{pic:[200,170,340,320]}),fb:fb('왼쪽 그림에서 색칠한 부분은 ','이에요.','2/3'),mt:mt(['왼쪽 그림','2/3'],['오른쪽 그림','3/4']),op:sa('색칠한 부분은 얼마일까요?','왼쪽은 2/3, 오른쪽은 3/4이에요')},
  {mc:mc('색종이를 똑같이 4로 접어 1만큼 색칠하면 얼마일까요?',['1/2','1/3','1/4','3/4'],2),tf:tf('똑같이 4로 접어 1만큼 색칠하면 1/4이다.',0),sa:sa('색종이를 똑같이 4로 접어 1만큼 색칠하면 얼마일까요?','1/4'),fb:fb('색종이를 똑같이 ','로 접어요.','4'),op:sa('색칠한 부분을 분수로 말해 보세요.','1/4이에요'),sq:sq('활동 순서대로 놓아 보세요.',['색종이를 똑같이 4로 접어요','그중 1만큼 색칠해요','짝에게 분수로 말해 줘요'])}
 ];
-[[2,[['st','바다·강·구름을 장소에 따라 나눌 수 있어요'],['bs','떠올릴 수 있는 답이 여러 가지예요']],{vt:['가장 가 보고 싶은 곳은 어디인가요?',['바다','강','구름']],bs:'물은 어디에 있을까요?',wb:'물이 있는 곳을 그려 보세요.',id:'물이 있는 곳을 정리해 보세요.'}],
- [3,[['sq','일어나는 순서가 적혀 있어요'],['mc','뜻을 물어볼 낱말이 있어요']],{tl:'나는 증발을 설명할 수 있다.',bs:'생활에서 증발을 볼 수 있는 때는 언제일까요?',wb:'물이 수증기가 되는 모습을 그려 보세요.',id:'증발에 대해 알게 된 점을 정리해 보세요.'}],
- [4,[['mc','뜻을 물어볼 낱말이 있어요'],['bs','생활에서 본 경험을 나누기 좋아요']],{tl:'나는 응결을 설명할 수 있다.',bs:'생활에서 응결을 본 적이 있나요?',wb:'컵 겉면에 물방울이 맺히는 모습을 그려 보세요.',id:'응결에 대해 알게 된 점을 정리해 보세요.'}],
- [5,[['sq','일어나는 순서가 적혀 있어요'],['fb','중요한 낱말이 문장 안에 있어요']],{os:'나는 비 오는 날이 좋다.',tl:'나는 강수를 설명할 수 있다.',vt:['비와 눈 중에서 무엇이 더 좋은가요?',['비','눈']],bs:'비나 눈이 오지 않으면 어떤 일이 생길까요?',wb:'비가 내리는 모습을 그려 보세요.',id:'강수에 대해 알게 된 점을 정리해 보세요.'}],
- [6,[['sq','네 단계가 차례로 이어져요'],['wb','그림으로 나타내기 좋은 내용이에요']],{tl:'나는 물의 순환을 설명할 수 있다.',vt:['더 알아보고 싶은 것은 무엇인가요?',['증발','응결','강수','흐름']],bs:'물이 순환하지 않으면 어떤 일이 생길까요?',wb:'물의 순환을 그림으로 나타내 보세요.',id:'물의 순환을 정리해 보세요.'}],
- [7,[['op','까닭을 묻는 문제가 적혀 있어요'],['mc','표에서 답을 찾을 수 있어요']],{ad:'빨래는 운동장에서 말려야 한다.',vt:['빨래를 어디에 널고 싶나요?',['운동장','교실 창가','복도']],bs:'빨래를 더 빨리 말리는 방법은 무엇일까요?',wb:'빨래가 마르는 과정을 그려 보세요.',id:'빨래가 빨리 마르는 조건을 정리해 보세요.'}],
- [8,[['bs','방법을 이야기하는 활동이 적혀 있어요'],['os','실천하는 정도를 답할 수 있어요'],['mc','차트에서 답을 찾을 수 있어요']],{ad:'우리는 물을 더 아껴 써야 한다.',os:'나는 물을 아껴 쓰고 있다.',tl:'우리 반은 물을 아껴 쓰고 있다.',bs:'물을 아껴 쓰는 방법을 이야기해 봐요.',wb:'물을 아끼자는 포스터를 그려 보세요.',id:'물을 아껴 쓰는 방법을 정리해 보세요.'}],
- [9,[['sq','실험 순서가 적혀 있어요'],['wb','그림으로 그리는 활동이 있어요']],{bs:'얼음물 컵의 겉면은 어떻게 달라질까요?',wb:'달라진 점을 그림으로 그려요',id:'관찰한 점을 정리해 보세요.'}],
- [10,[['mc','문제·보기·정답이 모두 적혀 있어요']],{tl:'나는 이 문제의 답을 설명할 수 있다.',vt:['차가운 음료수 컵 겉면에 물방울이 맺혔어요. 이 현상과 관계있는 것은 무엇일까요?',['증발','응결','강수']],bs:'컵 겉면의 물방울은 어디에서 왔을까요?',wb:'컵 겉면에 물방울이 맺히는 모습을 그려 보세요.',id:'응결의 예를 정리해 보세요.'}],
- [11,[['op','까닭을 묻는 문제가 적혀 있어요'],['st','비가 많은 달과 적은 달로 나눌 수 있어요']],{os:'나는 비가 많이 오는 여름이 좋다.',vt:['비는 언제 가장 많이 올까요?',['1월','4월','7월','11월']],bs:'왜 여름에 비가 많이 올까요?',wb:'비가 많이 오는 여름을 그려 보세요.',id:'그래프에서 알게 된 점을 정리해 보세요.'}],
- [13,[['sq','되풀이되는 순서가 적혀 있어요'],['id','배운 내용을 정리하는 슬라이드예요']],{tl:'나는 오늘 배운 내용을 설명할 수 있다.',vt:['가장 기억에 남는 것은 무엇인가요?',['증발','응결','강수']],bs:'오늘 배운 내용에서 더 궁금한 점은 무엇인가요?',wb:'오늘 배운 내용을 그림으로 나타내 보세요.',id:'오늘 배운 내용을 정리해 보세요.'}]
+[[2,[['mc','바다·강·구름을 보기로 쓸 수 있어요'],['bs','떠올릴 수 있는 답이 여러 가지예요']],{vt:['물을 가장 자주 보는 곳은 어디인가요?',['바다','강','구름']],bs:'물은 어디에 있을까요?',wb:'물이 있는 곳을 그려 보세요.'}],
+ [3,[['sq','일어나는 순서가 적혀 있어요'],['mc','뜻을 물어볼 낱말이 있어요']],{tl:'나는 증발을 설명할 수 있다.',bs:'생활에서 증발을 볼 수 있는 때는 언제일까요?',wb:'물이 수증기가 되는 모습을 그려 보세요.'}],
+ [4,[['mc','뜻을 물어볼 낱말이 있어요'],['bs','생활에서 본 경험을 나누기 좋아요']],{tl:'나는 응결을 설명할 수 있다.',bs:'생활에서 응결을 본 적이 있나요?',wb:'컵 겉면에 물방울이 맺히는 모습을 그려 보세요.'}],
+ [5,[['sq','일어나는 순서가 적혀 있어요'],['fb','중요한 낱말이 문장 안에 있어요']],{os:'나는 비 오는 날이 좋다.',tl:'나는 강수를 설명할 수 있다.',vt:['비와 눈 중에서 무엇이 더 좋은가요?',['비','눈']],bs:'비나 눈이 오지 않으면 어떤 일이 생길까요?',wb:'비가 내리는 모습을 그려 보세요.'}],
+ [6,[['sq','네 단계가 차례로 이어져요'],['wb','그림으로 나타내기 좋은 내용이에요']],{tl:'나는 물의 순환을 설명할 수 있다.',vt:['더 알아보고 싶은 것은 무엇인가요?',['증발','응결','강수','흐름']],bs:'물이 순환하지 않으면 어떤 일이 생길까요?',wb:'물의 순환을 그림으로 나타내 보세요.'}],
+ [7,[['op','까닭을 묻는 문제가 적혀 있어요'],['mc','표에서 답을 찾을 수 있어요']],{ad:'빨래는 운동장에서 말려야 한다.',vt:['빨래를 어디에 널고 싶나요?',['운동장','교실 창가','복도']],bs:'빨래를 더 빨리 말리는 방법은 무엇일까요?',wb:'빨래가 마르는 과정을 그려 보세요.'}],
+ [8,[['bs','방법을 이야기하는 활동이 적혀 있어요'],['os','실천하는 정도를 답할 수 있어요'],['mc','차트에서 답을 찾을 수 있어요']],{ad:'우리는 물을 더 아껴 써야 한다.',os:'나는 물을 아껴 쓰고 있다.',tl:'우리 반은 물을 아껴 쓰고 있다.',bs:'물을 아껴 쓰는 방법을 이야기해 봐요.',wb:'물을 아끼자는 포스터를 그려 보세요.'}],
+ [9,[['sq','실험 순서가 적혀 있어요'],['wb','그림으로 그리는 활동이 있어요']],{bs:'얼음물 컵의 겉면은 어떻게 달라질까요?',wb:'달라진 점을 그림으로 그려요'}],
+ [10,[['mc','문제·보기·정답이 모두 적혀 있어요']],{tl:'나는 이 문제의 답을 설명할 수 있다.',vt:['차가운 음료수 컵 겉면에 물방울이 맺혔어요. 이 현상과 관계있는 것은 무엇일까요?',['증발','응결','강수']],bs:'컵 겉면의 물방울은 어디에서 왔을까요?',wb:'컵 겉면에 물방울이 맺히는 모습을 그려 보세요.'}],
+ [11,[['op','까닭을 묻는 문제가 적혀 있어요'],['st','비가 많은 달과 적은 달로 나눌 수 있어요']],{os:'나는 비가 많이 오는 여름이 좋다.',vt:['비는 언제 가장 많이 올까요?',['1월','4월','7월','11월']],bs:'왜 여름에 비가 많이 올까요?',wb:'비가 많이 오는 여름을 그려 보세요.'}],
+ [13,[['sq','되풀이되는 순서가 적혀 있어요']],{tl:'나는 오늘 배운 내용을 설명할 수 있다.',vt:['가장 기억에 남는 것은 무엇인가요?',['증발','응결','강수']],bs:'오늘 배운 내용에서 더 궁금한 점은 무엇인가요?',wb:'오늘 배운 내용을 그림으로 나타내 보세요.'}]
 ].forEach(([i,rec,o])=>talk(WATER[i],rec,o));
 /* 그림의 이름표에 정답이 보이므로 퀴즈에는 그림을 넣지 않는다 */
 ['mc','tf','sa','fb','op'].forEach(t=>WATER[6][t].pic=null);
-[[1,[['fb','뜻을 설명한 문장이 있어요'],['mc','분수로 답할 수 있는 내용이에요']],{bs:'생활에서 똑같이 둘로 나누는 것은 무엇이 있을까요?',wb:'도형을 똑같이 둘로 나눠 보세요.',id:'똑같이 나눈 예를 정리해 보세요.'}],
- [2,[['sa','문제와 답이 함께 적혀 있어요'],['mt','그림과 분수를 짝지을 수 있어요']],{bs:'2/3와 3/4은 무엇이 다를까요?',wb:'3/4만큼 색칠한 그림을 그려 보세요.',id:'분수로 나타낸 그림을 정리해 보세요.'}],
- [3,[['sq','활동 순서가 적혀 있어요'],['wb','직접 접고 색칠하는 활동이에요']],{tl:'나는 1/4을 설명할 수 있다.',bs:'1/4로 나타낼 수 있는 것은 무엇이 있을까요?',wb:'똑같이 4로 나누고 1만큼 색칠해 보세요.',id:'활동하며 알게 된 점을 정리해 보세요.'}]
+[[1,[['fb','뜻을 설명한 문장이 있어요'],['mc','분수로 답할 수 있는 내용이에요']],{bs:'생활에서 똑같이 둘로 나누는 것은 무엇이 있을까요?',wb:'도형을 똑같이 둘로 나눠 보세요.'}],
+ [2,[['sa','문제와 답이 함께 적혀 있어요'],['mt','그림과 분수를 짝지을 수 있어요']],{bs:'2/3와 3/4은 무엇이 다를까요?',wb:'3/4만큼 색칠한 그림을 그려 보세요.'}],
+ [3,[['sq','활동 순서가 적혀 있어요'],['wb','직접 접고 색칠하는 활동이에요']],{tl:'나는 1/4을 설명할 수 있다.',bs:'1/4로 나타낼 수 있는 것은 무엇이 있을까요?',wb:'똑같이 4로 나누고 1만큼 색칠해 보세요.'}]
 ].forEach(([i,rec,o])=>talk(FRAC[i],rec,o));
 S.qm={};
 const qs=(i=S.sel)=>S.qm[i]??={};
@@ -869,47 +914,48 @@ function quizHtml(a,live){const q=a.quiz,t=q.type,e=(p,v)=>live?`<span data-q="$
   vt:()=>`<div class="cards">${q.c.map((c,i)=>`<div class="cd"><span class="no">${i+1}</span>${e('c.'+i,c)}</div>`).join('')}</div>`,
   bs:()=>'<div class="nts"><i></i><i></i><i></i><i></i></div><span class="hint">학생들의 생각이 메모지로 모여요</span>',
   wb:()=>'<div class="wbd"><span class="hint">학생이 여기에 그리거나 써요</span></div>',
-  id:()=>'<div class="ids"><div><i></i><i></i></div><div><i></i></div><div><i></i><i></i></div></div><span class="hint">학생들이 아이디어를 올리고 정리해요</span>',
   st:()=>`<div class="gps">${q.g.map((x,i)=>`<div class="gp">${e(`g.${i}.n`,x.n)}<ul>${x.i.map((v,k)=>`<li>${e(`g.${i}.i.${k}`,v)}</li>`).join('')}</ul></div>`).join('')}</div>`}[t]();
  const P0=q.pic&&['mc','tf','sa','op','fb','ad','os','tl','vt'].includes(t)?q.pic:null,s=P0?Math.min(226/P0[3],760/P0[2]):0;
  const pic=P0?`<div class="qz-pic" style="width:${P0[2]*s}px;height:${P0[3]*s}px"><div style="transform:scale(${s}) translate(${-P0[0]}px,${-P0[1]}px)">${a.els.map(x=>elHtml(x)).join('')}</div></div>`:'';
  return `<div class="qz is-${t}"><div class="qz-q">${t==='fb'?e('q.0',q.q[0])+'<span class="blank"></span>'+e('q.1',q.q[1]):e('q',q.q)}</div>${pic}<div class="qz-a">${ans}${live&&['mt','sq'].includes(t)?'<span class="hint" style="margin-top:12px">학생에게는 순서를 섞어서 보여 줘요</span>':''}</div></div>`}
 const inner=(a,live)=>a.quiz?quizHtml(a,live):a.els.map(e=>elHtml(e,live&&(!a.doc||e.own))).join('');
 
-const RAIL=a=>`<div class="rail">${isSlide(a)||isAct(a)?`<button class="to-q" data-a="q-open" ${canPick(a)?'':'disabled title="내용을 넣으면 활동으로 바꿀 수 있어요"'}>${ic('ai')}<span>활동<br>바꾸기</span></button>`:''}${[['pen','배경 설정이'],['layout','레이아웃 설정이']].map(([i,n])=>`<button data-a="stub" data-n="${n}" aria-label="${n.slice(0,-1)}">${ic(i)}</button>`).join('')}<button data-a="add-text" aria-label="글상자 추가">${ic('text')}</button><button data-a="stub" data-n="도형 추가가" aria-label="도형 추가">${ic('shape')}</button><button data-a="stub" data-n="미디어 추가가" aria-label="미디어 추가">${ic('media')}</button></div>`;
+const RAIL=a=>`<div class="rail">${isSlide(a)||isAct(a)?`<button class="to-q" data-a="q-open" ${canPick(a)?'':'disabled title="내용을 넣으면 활동을 만들 수 있어요"'}>${ic('ai')}<span>활동<br>만들기</span></button>`:''}${[['pen','배경 설정이'],['layout','레이아웃 설정이']].map(([i,n])=>`<button data-a="stub" data-n="${n}" aria-label="${n.slice(0,-1)}">${ic(i)}</button>`).join('')}<button data-a="add-text" aria-label="글상자 추가">${ic('text')}</button><button data-a="stub" data-n="도형 추가가" aria-label="도형 추가">${ic('shape')}</button><button data-a="stub" data-n="미디어 추가가" aria-label="미디어 추가">${ic('media')}</button></div>`;
 /* ───────── Grid View에서 여러 장을 퀴즈로 바꾸기 ───────── */
-const LIMIT=20,isSlide=a=>!!a&&(a.doc||a.gen||a.type===''),isAct=a=>!!a&&!isSlide(a)&&(!!a.act0||!!keyOf(a.type)),canPick=a=>(isSlide(a)||isAct(a))&&!a.quiz&&(a.doc||a.els.length>0);
+const LIMIT=20,isSlide=a=>!!a&&(a.doc||a.gen||a.type===''),isAct=a=>!!a&&!a.game&&!isSlide(a)&&(!!a.act0||!!keyOf(a.type)),canPick=a=>(isSlide(a)||isAct(a))&&!a.quiz&&(a.doc||a.els.length>0);
 /* 지금 유형. 슬라이드면 없음 */
 const keyOf=n=>Object.keys(QT).find(k=>QT[k][0]===n),nowT=a=>a.quiz?a.quiz.type:keyOf(a.type);
 const toQuiz=(a,q,t,pic)=>{if(!a.doc&&!a.gen&&!a.act0){if(a.type)a.act0=a.type;else a.gen=true}a.quiz={...structuredClone(q),type:t,pic};a.type=QT[t][0]};
 const MINE='목업이라 직접 추가한 활동은 예시 활동이 없어요';
 function leaveGrid(){const go=()=>{S.grid=false;S.pk.clear();S.gl=null;render();$('.grid-view')?.focus()};
- S.batch?ask('바꾸기를 멈추고 나갈까요?\n이미 바뀐 슬라이드는 바뀐 활동으로 남아요.','멈추고 나가기',()=>{endBatch(true);go()}):go()}
+ S.batch?ask(S.batch.m==='add'?'추가하기를 멈추고 나갈까요?\n이미 추가된 활동은 남아요.':'바꾸기를 멈추고 나갈까요?\n이미 바뀐 슬라이드는 바뀐 활동으로 남아요.','멈추고 나가기',()=>{endBatch(true);go()}):go()}
 function drawGrid(){const g=$('#gv'),top=g.scrollTop,B=S.batch,docs=S.acts.filter(a=>canPick(a)&&isSlide(a)),able=S.acts.filter(canPick),all=docs.length&&docs.slice(0,LIMIT).every(a=>S.pk.has(a.id));
  [...S.pk].forEach(i=>{if(!able.some(a=>a.id===i))S.pk.delete(i)});
  $('#gv-top').innerHTML=`<button class="icon-btn" data-a="g-exit" aria-label="편집 화면으로 돌아가기">${ic('back')}</button><h1>Grid View</h1>${S.pk.size&&!B?'<button class="btn btn-40 btn-text" data-a="g-none">선택 해제</button>':''}${docs.length&&!B?`<button class="btn btn-40 btn-line" data-a="g-all" ${all?'disabled':''}>${docs.length>LIMIT?`슬라이드 ${LIMIT}장 선택`:'슬라이드 모두 선택'}</button>`:''}`;
  g.innerHTML=S.acts.map((a,i)=>{const p=canPick(a),on=S.pk.has(a.id),st=B&&B.ids.indexOf(a.id)>=B.i?(B.ids[B.i]===a.id?'now':'wait'):'';
-  return `<div class="gc ${on&&!B?'picked':''} ${S.pk.size&&!p&&!B?'dim':''}" data-id="${a.id}"><div class="act-meta"><span>${i+1}</span><b>${a.type}</b></div><button class="thumb" data-a="g-open" aria-label="${i+1}번 ${a.type||'General'} ${S.pk.size&&p?'고르기':'편집하기'}" ${B||S.pk.size&&!p?'disabled':''}>${mini(a,220)}</button>${p&&!B?`<button class="gck" role="checkbox" data-a="g-ck" aria-checked="${on}" aria-label="${i+1}번 고르기"><i>${ic('ok')}</i></button>`:''}${st?`<div class="gst">${st==='now'?'활동으로 만들고 있어요<i></i>':'기다리는 중'}</div>`:''}</div>`}).join('');
+  return `<div class="gc ${on&&!B?'picked':''} ${S.pk.size&&!p&&!B?'dim':''}" data-id="${a.id}"><div class="act-meta"><span>${i+1}</span><b>${a.type}</b></div><button class="thumb" data-a="g-open" aria-label="${i+1}번 ${a.type||'일반'} ${S.pk.size&&p?'고르기':'편집하기'}" ${B||S.pk.size&&!p?'disabled':''}>${mini(a,220)}</button>${p&&!B?`<button class="gck" role="checkbox" data-a="g-ck" aria-checked="${on}" aria-label="${i+1}번 고르기"><i>${ic('ok')}</i></button>`:''}${st?`<div class="gst">${st==='now'?'활동으로 만들고 있어요<i></i>':'기다리는 중'}</div>`:''}</div>`}).join('');
  fitThumbs(g);g.scrollTop=top}
 function pickGrid(i,range){if(range&&S.gl){const ix=S.acts.map(a=>a.id),[p,q]=[ix.indexOf(S.gl),ix.indexOf(i)].sort((x,y)=>x-y);S.acts.slice(p,q+1).filter(canPick).forEach(a=>addPick(a.id))}
  else if(S.pk.has(i))S.pk.delete(i);else addPick(i);
  S.gl=i;drawGrid();drawSide();$(`.gc[data-id="${i}"] .gck`)?.focus({preventScroll:true});say(`${S.pk.size}장을 골랐어요`)}
-function addPick(i){if(S.pk.has(i))return;if(S.pk.size>=LIMIT)return toast(`한 번에 ${LIMIT}장까지 바꿀 수 있어요`);S.pk.add(i)}
-function gridSide(s){const B=S.batch,n=S.pk.size;
+function addPick(i){if(S.pk.has(i))return;if(S.pk.size>=LIMIT)return toast(`한 번에 ${LIMIT}장까지 고를 수 있어요`);S.pk.add(i)}
+function gridSide(s){const B=S.batch,n=S.pk.size,add=(B?B.m:S.gm)==='add',over=add&&n>room();
  if(!B&&!S.acts.some(canPick)){s.innerHTML='';return}
- s.innerHTML=B?`<aside class="rnb" aria-label="활동 바꾸기"><div class="rnb-h"><h2>활동으로 바꾸고 있어요</h2><p>${QT[B.t][0]} · ${B.i} / ${B.ids.length}</p><div class="pbar" role="progressbar" aria-label="활동 바꾸기 진행률" aria-valuemin="0" aria-valuemax="${B.ids.length}" aria-valuenow="${B.i}"><i style="width:${B.i/B.ids.length*100}%"></i></div></div><div class="rnb-b"></div><div class="rnb-f"><button class="btn btn-48 btn-line" data-a="g-stop">멈추기</button></div></aside>`
- :`<aside class="rnb" aria-label="여러 장 활동 바꾸기"><div class="rnb-h"><h2>활동 바꾸기</h2><p>${n?`고른 ${n}장을 같은 활동으로 바꿔요.`:'여러 장을 골라 한 번에 바꿔요.'}</p></div>
- <div class="rnb-b"><div class="qgs">${typeList((k,t)=>`<button class="qt" role="radio" data-a="g-type" data-v="${k}" aria-checked="${S.gt===k}">${t[2]}<span><b>${t[0]}</b><span>${t[1]}</span></span>${ic('ok')}</button>`,S.gt)}</div></div>
- <div class="rnb-f"><p class="credit"><b>1,000 credits remaining.</b> AI credit will be deducted. <button data-a="stub" data-n="크레딧 안내 페이지가">Learn More</button></p><button class="btn btn-48 btn-primary" data-a="g-go" ${n&&S.gt?'':'disabled'}>${ic('ai')}${n?`${n}장 활동 바꾸기`:'활동 바꾸기'}</button></div></aside>`}
-function goBatch(){if(S.batch||!S.pk.size||!S.gt)return;mark();S.batch={t:S.gt,ids:S.acts.filter(a=>S.pk.has(a.id)).map(a=>a.id),i:0,ok:[],no:[],timer:0};S.pk.clear();stepBatch()}
+ if(!B&&!S.gm){s.innerHTML=`<aside class="rnb" aria-label="여러 장 활동 만들기"><div class="rnb-h"><h2>활동 만들기</h2><p>${n?`고른 ${n}장으로 무엇을 할까요?`:'여러 장을 골라 한 번에 바꾸거나 추가해요.'}</p></div><div class="rnb-b">${modeRows('g-mode','슬라이드',true)}</div></aside>`;return}
+ s.innerHTML=B?`<aside class="rnb" aria-label="활동 ${add?'추가하기':'바꾸기'}"><div class="rnb-h"><h2>${add?'활동을 추가하고 있어요':'활동으로 바꾸고 있어요'}</h2><p>${QT[B.t][0]} · ${B.i} / ${B.ids.length}</p><div class="pbar" role="progressbar" aria-label="활동 ${add?'추가하기':'바꾸기'} 진행률" aria-valuemin="0" aria-valuemax="${B.ids.length}" aria-valuenow="${B.i}"><i style="width:${B.i/B.ids.length*100}%"></i></div></div><div class="rnb-b"></div><div class="rnb-f"><button class="btn btn-48 btn-line" data-a="g-stop">멈추기</button></div></aside>`
+ :`<aside class="rnb" aria-label="여러 장 활동 만들기"><div class="rnb-h"><button class="q-m" data-a="g-mode" data-v="">${ic('back')}이전</button><h2>${add?'다음에 활동 추가하기':'활동으로 바꾸기'}</h2><p>${add?(n?`고른 ${n}장은 그대로 두고, 각각 바로 다음에 같은 유형의 활동을 넣어요.`:'여러 장을 골라 한 번에 추가해요.'):n?`고른 ${n}장을 같은 활동으로 바꿔요.`:'여러 장을 골라 한 번에 바꿔요.'}</p></div>
+ <div class="rnb-b">${over?`<div class="err" role="alert">${ic('warn')}<div><strong>지금 ${room()}개까지 추가할 수 있어요</strong><span>레슨에는 액티비티를 100개까지 넣을 수 있어요. 고른 슬라이드를 줄여 주세요.</span></div></div>`:''}<div class="qgs">${typeList((k,t)=>`<button class="qt" role="radio" data-a="g-type" data-v="${k}" aria-checked="${S.gt===k}">${t[2]}<span><b>${t[0]}</b><span>${t[1]}</span></span>${ic('ok')}</button>`,S.gt)}</div></div>
+ <div class="rnb-f"><p class="credit"><b>1,000 credits remaining.</b><br>AI credit will be deducted. <button data-a="stub" data-n="크레딧 안내 페이지가">Learn More</button></p><button class="btn btn-48 btn-primary" data-a="g-go" ${n&&S.gt&&!over?'':'disabled'}>${ic('ai')}${add?(n?`활동 ${n}개 추가하기`:'활동 추가하기'):n?`${n}장 활동 바꾸기`:'활동 바꾸기'}</button></div></aside>`}
+function goBatch(){if(S.batch||!S.pk.size||!S.gt||!S.gm||S.gm==='add'&&S.pk.size>room())return;mark();S.batch={t:S.gt,m:S.gm,ids:S.acts.filter(a=>S.pk.has(a.id)).map(a=>a.id),i:0,ok:[],no:[],timer:0};S.pk.clear();stepBatch()}
 function stepBatch(){const B=S.batch;drawGrid();drawSide();syncHist();if(B.i>=B.ids.length)return endBatch();$(`.gc[data-id="${B.ids[B.i]}"]`)?.scrollIntoView({block:'nearest'});
  B.timer=setTimeout(()=>{const a=S.acts.find(x=>x.id===B.ids[B.i]),d=a.src,same=nowT(a)===B.t,q=same?null:d?.[B.t];
-  if(q){toQuiz(a,q,B.t,'pic'in q?q.pic:d.pic);B.ok.push(a.id);S.qm[a.id]={}}else B.no.push([a.id,same?'이미 같은 활동이에요':a.mine?MINE:d?`${NEED[B.t]}이 있으면 바꿀 수 있어요`:'문제나 설명이 있으면 바꿀 수 있어요']);
+  if(q&&B.m==='add'){putAfter(a,q,B.t);B.ok.push(a.id)}
+  else if(q){toQuiz(a,q,B.t,'pic'in q?q.pic:d.pic);B.ok.push(a.id);S.qm[a.id]={}}else B.no.push([a.id,same?'이미 같은 활동이에요':a.mine?MINE:d?`${NEED[B.t]}이 있으면 ${B.m==='add'?'추가할':'바꿀'} 수 있어요`:`문제나 설명이 있으면 ${B.m==='add'?'추가할':'바꿀'} 수 있어요`]);
   B.i++;stepBatch()},700)}
-function endBatch(stop){const B=S.batch;clearTimeout(B.timer);S.batch=null;S.gt=null;commit();drawGrid();drawSide();
- if(stop||!B.no.length){const m=stop?(B.ok.length?`멈췄어요. ${B.ok.length}장은 활동으로 바뀌었어요`:'멈췄어요. 바뀐 활동이 없어요'):`${B.ok.length}장을 활동으로 바꿨어요`;toast(m);say(m);return}
- const s=$('#rdlg'),no=i=>S.acts.findIndex(a=>a.id===i)+1;S.left=B.no.map(x=>x[0]);
- s.innerHTML=`<div class="result-head"><h2 tabindex="-1" id="r-title">${B.ok.length?`${B.ok.length}장을 활동으로 바꿨어요`:'그대로 두었어요'}</h2><p>${B.ok.length?`아래 ${B.no.length}장은 그대로 두었어요.`:`고른 것에는 ${QT[B.t][0]} 활동으로 만들 내용이 없었어요.`}</p></div><div class="result-body"><section class="result-group"><ul>${B.no.map(([i,w])=>`<li><button class="r-row" data-a="g-goto" data-act="${i}"><span class="thumb">${mini(S.acts.find(a=>a.id===i),64)}</span><span><b>${no(i)}번</b><span>${w}</span></span></button></li>`).join('')}</ul></section></div><div class="result-foot"><button class="btn btn-40 btn-line" data-a="g-retry">다른 활동으로 바꾸기</button><button class="btn btn-40 btn-primary" data-a="close">확인</button></div>`;
+function endBatch(stop){const B=S.batch;clearTimeout(B.timer);S.batch=null;S.gt=S.gm=null;commit();drawGrid();drawSide();const add=B.m==='add',k=B.ok.length,done=add?`활동 ${k}개를 추가했어요`:`${k}장을 활동으로 바꿨어요`;
+ if(stop||!B.no.length){const m=stop?(k?(add?`멈췄어요. 활동 ${k}개는 추가되었어요`:`멈췄어요. ${k}장은 활동으로 바뀌었어요`):`멈췄어요. ${add?'추가된':'바뀐'} 활동이 없어요`):done;toast(m);say(m);return}
+ const s=$('#rdlg'),no=i=>S.acts.findIndex(a=>a.id===i)+1;S.left=B.no.map(x=>x[0]);S.leftM=B.m;
+ s.innerHTML=`<div class="result-head"><h2 tabindex="-1" id="r-title">${k?done:add?'추가한 활동이 없어요':'그대로 두었어요'}</h2><p>${k?(add?`아래 ${B.no.length}장에는 추가하지 않았어요.`:`아래 ${B.no.length}장은 그대로 두었어요.`):`고른 것에는 ${QT[B.t][0]} 활동으로 만들 내용이 없었어요.`}</p></div><div class="result-body"><section class="result-group"><ul>${B.no.map(([i,w])=>`<li><button class="r-row" data-a="g-goto" data-act="${i}"><span class="thumb">${mini(S.acts.find(a=>a.id===i),64)}</span><span><b>${no(i)}번</b><span>${w}</span></span></button></li>`).join('')}</ul></section></div><div class="result-foot"><button class="btn btn-40 btn-line" data-a="g-retry">${add?'다른 활동 추가하기':'다른 활동으로 바꾸기'}</button><button class="btn btn-40 btn-primary" data-a="close">확인</button></div>`;
  s.showModal();fitThumbs(s);$('#r-title').focus({preventScroll:true})}
 
 /* 패널을 열면 슬라이드를 읽고 어울리는 활동을 맨 위에 추천한다. 한 번 읽은 슬라이드는 다시 읽지 않는다 */
@@ -917,28 +963,41 @@ function loadRec(){const i=S.sel,x=qs(i);if(x.rec)return;x.rec='load';setTimeout
  const f=document.activeElement,v=f?.closest('.rnb')&&(f.dataset.v?`.rnb [data-a="${f.dataset.a}"][data-v="${f.dataset.v}"]`:`.rnb [data-a="${f.dataset.a}"]`);drawSide();if(v)$(v)?.focus({preventScroll:true});const l=recOf(cur());say(l.length?`추천 활동: ${l.map(r=>QT[r[0]][0]).join(', ')}`:'추천할 활동이 없어요')},1000)}
 const recOf=a=>(a.src?.rec||[]).filter(r=>r[0]!==nowT(a));
 function recHtml(a,x){const l=recOf(a),load=x.rec!=='done';
- return `<section class="recs" aria-label="추천 활동" aria-busy="${load}"><h3>${ic('ai')}${isAct(a)?'이 활동은 이렇게 바꿔 보세요':'이 슬라이드에 추천해요'}</h3>${load?'<p>어울리는 활동을 찾고 있어요</p><div class="sk"></div><div class="sk"></div>'
+ return `<section class="recs" aria-label="추천 활동" aria-busy="${load}"><h3>${ic('ai')}${isAct(a)?(x.mode==='add'&&!a.quiz?'활동 다음에 추천해요':'활동을 이렇게 바꿔 보세요'):'슬라이드에 추천해요'}</h3>${load?'<p>어울리는 활동을 찾고 있어요</p><div class="sk"></div><div class="sk"></div>'
  :l.length?`<div role="radiogroup" aria-label="추천 활동">${l.map(([k,why])=>`<button class="qt" role="radio" data-a="q-pick" data-v="${k}" data-rec="1" aria-checked="${x.pick===k}" ${x.busy?'disabled':''}>${QT[k][2]}<span><em>${kindOf(k)}</em><b>${QT[k][0]}</b><span>${why}</span></span>${ic('ok')}</button>`).join('')}</div>`
  :`<p>${a.mine?'목업이라 직접 추가한 활동은 추천이 없어요.':a.quiz?'지금 쓰고 있는 활동이 가장 잘 어울려요.':'추천할 활동을 찾지 못했어요. 문제나 설명이 적힌 슬라이드에서 추천해 드려요.'}</p>`}</section>`}
+/* [활동 만들기]를 누르면 먼저 바꿀지, 다음에 추가할지 고른다. 고른 버튼(mode: swap | add)에 따라 이어진다 */
+function modeRows(act,w,many){const h=w==='활동',full=room()<=0,g=many?'고른 ':'',row=(m,i,t,d,off)=>`<button data-a="${act}" data-v="${m}" ${off?'disabled':''}><i>${ic(i)}</i><span><b>${t}</b><span>${d}</span></span></button>`;
+ return `<div class="md">${row('swap','swap',`${w}${h?'을 다른':'를'} 활동으로 바꾸기`,`${g}${w}${h?'이':'가'} 새 활동으로 바뀌어요. 언제든 되돌릴 수 있어요.`)}${row('add','plus',`${w} 다음에 활동 추가하기`,full?'레슨에는 액티비티를 100개까지 넣을 수 있어요.':`${g}${w}${h?'은':'는'} 그대로 두고, ${many?'각각 ':''}바로 다음에 새 활동을 넣어요.`,full)}</div>`}
+function modeHtml(a){const w=isAct(a)?'활동':'슬라이드';
+ return `<aside class="rnb" aria-label="활동 만들기"><div class="rnb-h"><h2>활동 만들기</h2><button class="icon-btn q-x" data-a="q-close" aria-label="활동 만들기 닫기" title="닫기">${ic('x')}</button><p>${w}로 무엇을 할까요?</p></div><div class="rnb-b">${modeRows('q-mode',w)}</div></aside>`.replace('활동로 ','활동으로 ')}
 function drawSide(){const s=$('#side-slot'),a=cur();if(!s)return;
  if(S.grid)return gridSide(s);
  if(!(isSlide(a)||isAct(a))||!a.quiz&&!qs().open){s.innerHTML=RAIL(a);return}
- const x=qs(),keep=$('.rnb-b')?.scrollTop||0,q=a.quiz,act=isAct(a),now=nowT(a),from=act&&q?keyOf(a.act0):null;
- if(!q||x.again)s.innerHTML=`<aside class="rnb" aria-label="활동 바꾸기"><div class="rnb-h"><h2>${q?'다른 활동으로 바꾸기':'활동 바꾸기'}</h2>${!q?`<button class="icon-btn q-x" data-a="q-close" aria-label="활동 바꾸기 닫기" title="닫기" ${x.busy?'disabled':''}>${ic('x')}</button>`:''}<p>${q?`${act?'원래 활동으로':'원본 슬라이드로'} 다시 만들어요. 지금 활동에서 고친 내용은 사라져요.`:act?'이 활동을 어떤 활동으로 바꿀까요?':'이 슬라이드로 어떤 활동을 만들까요?'}</p>${a.els.some(e=>e.k==='m')&&!a.doc?'<p>영상·음원은 활동에 들어가지 않아요. 원본으로 되돌리면 다시 나와요.</p>':''}${q?'':`<button class="lnk" data-a="grid" data-v="1" ${x.busy?'disabled':''}>여러 장 한 번에 바꾸기</button>`}</div>
-  <div class="rnb-b">${x.fail?`<div class="err" role="alert">${ic('warn')}<div><strong>${x.fail[0]}</strong><span>${x.fail[1]}</span></div></div>`:''}${recHtml(a,x)}<div class="qgs">${typeList((k,t)=>`<button class="qt" role="radio" data-a="q-pick" data-v="${k}" aria-checked="${x.pick===k}" ${x.busy||now===k||from===k?'disabled':''}>${t[2]}<span><b>${t[0]}</b><span>${now===k?'지금 쓰고 있는 활동이에요':from===k?'되돌리기를 누르면 돌아와요':t[1]}</span></span>${ic('ok')}</button>`,x.pick)}</div></div>
-  <div class="rnb-f"><p class="credit"><b>1,000 credits remaining.</b> AI credit will be deducted. <button data-a="stub" data-n="크레딧 안내 페이지가">Learn More</button></p><button class="btn btn-48 btn-primary" data-a="q-go" ${x.pick&&!x.busy?'':'disabled'}>${ic('ai')}활동 바꾸기</button>${q?'<button class="btn btn-40 btn-text" data-a="q-back">취소</button>':''}</div></aside>`;
+ if(!a.quiz&&!qs().mode){s.innerHTML=modeHtml(a);return}
+ const x=qs(),add=!a.quiz&&x.mode==='add',keep=$('.rnb-b')?.scrollTop||0,q=a.quiz,act=isAct(a),now=nowT(a),from=act&&q?keyOf(a.act0):null;
+ if(!q||x.again)s.innerHTML=`<aside class="rnb" aria-label="활동 만들기"><div class="rnb-h">${q?'':`<button class="q-m" data-a="q-mode" data-v="" ${x.busy?'disabled':''}>${ic('back')}이전</button>`}<h2>${q?'다른 활동으로 바꾸기':add?'다음에 활동 추가하기':act?'다른 활동으로 바꾸기':'활동으로 바꾸기'}</h2>${!q?`<button class="icon-btn q-x" data-a="q-close" aria-label="활동 만들기 닫기" title="닫기" ${x.busy?'disabled':''}>${ic('x')}</button>`:''}<p>${q?`${act?'원래 활동으로':'원본 슬라이드로'} 다시 만들어요. 지금 활동에서 고친 내용은 사라져요.`:add?`${act?'활동은':'슬라이드는'} 그대로 두고, 바로 다음에 어떤 활동을 넣을까요?`:act?'활동을 어떤 활동으로 바꿀까요?':'슬라이드로 어떤 활동을 만들까요?'}</p>${a.els.some(e=>e.k==='m')&&!a.doc?`<p>영상·음원은 활동에 들어가지 않아요.${add||a.added?'':' 원본으로 되돌리면 다시 나와요.'}</p>`:''}${q?'':`<button class="lnk" data-a="grid" data-v="1" ${x.busy?'disabled':''}>여러 장 한 번에 ${add?'추가하기':'바꾸기'}</button>`}</div>
+  <div class="rnb-b">${x.fail?`<div class="err" role="alert">${ic('warn')}<div><strong>${x.fail[0]}</strong><span>${x.fail[1]}</span></div></div>`:''}${recHtml(a,x)}<div class="qgs">${typeList((k,t)=>`<button class="qt" role="radio" data-a="q-pick" data-v="${k}" aria-checked="${x.pick===k}" ${x.busy||now===k||from===k?'disabled':''}>${t[2]}<span><b>${t[0]}</b><span>${now===k?'지금 쓰고 있는 활동이에요':from===k?(a.added?'원래 활동과 같은 유형이에요':'되돌리기를 누르면 돌아와요'):t[1]}</span></span>${ic('ok')}</button>`,x.pick)}</div></div>
+  <div class="rnb-f"><p class="credit"><b>1,000 credits remaining.</b><br>AI credit will be deducted. <button data-a="stub" data-n="크레딧 안내 페이지가">Learn More</button></p><button class="btn btn-48 btn-primary" data-a="q-go" ${x.pick&&!x.busy?'':'disabled'}>${ic('ai')}${add?'활동 추가하기':'활동 바꾸기'}</button>${q?'<button class="btn btn-40 btn-text" data-a="q-back">취소</button>':''}</div></aside>`;
  else{
   s.innerHTML=`<aside class="rnb" aria-label="활동 설정"><div class="rnb-h"><h2>${QT[q.type][0]}</h2><p>글자를 누르면 바로 고칠 수 있어요. 수업 전에 ${isQuiz(q.type)?'문제와 정답을':'내용을'} 확인해 주세요.</p></div><div class="rnb-b">
   <ul class="set" aria-label="기존 활동 설정 (자리만 표시)"><li>Background Color</li>${kindOf(q.type)==='아이디어 보드'?'':'<li>Result Form</li>'}<li>Time Limit</li></ul></div>
-  <div class="rnb-f"><button class="btn btn-40 btn-line" data-a="q-again">다른 활동으로 바꾸기</button><button class="btn btn-40 btn-line" data-a="q-revert">${ic('undo')}${act?'원래 활동으로':'원본 슬라이드로'} 되돌리기</button></div></aside>`}
+  <div class="rnb-f"><button class="btn btn-40 btn-line" data-a="q-again">다른 활동으로 바꾸기</button>${a.added?'':`<button class="btn btn-40 btn-line" data-a="q-revert">${ic('undo')}${act?'원래 활동으로':'원본 슬라이드로'} 되돌리기</button>`}</div></aside>`}
  const b=$('.rnb-b');if(b)b.scrollTop=keep}
 function convertQuiz(){const i=S.sel,x=qs(i),t=x.pick;if(!t||x.busy)return;x.busy=true;x.fail=null;drawStage();say('활동을 만들고 있어요');
  x.timer=setTimeout(()=>{x.busy=false;const a=S.acts.find(a=>a.id===i);if(!a)return;const d=a.src,r=d?.[t];
   if(a.mine)x.fail=['목업에서는 바꿀 수 없어요',MINE+'.'];
   else if(!d)x.fail=['활동으로 만들 내용을 찾지 못했어요','문제나 설명이 적힌 슬라이드를 골라 주세요.'];
-  else if(!r)x.fail=[`이 ${isAct(a)?'활동으로는':'슬라이드로는'} ${QT[t][0]} 활동을 만들 수 없어요`,`${NEED[t]}이 있어야 해요. 다른 활동을 골라 주세요.`];
-  else{const own=!pend;if(own)mark();toQuiz(a,r,t,'pic'in r?r.pic:d.pic);if(own)commit();x.again=x.open=false;x.pick=null;say(`${QT[t][0]} 활동으로 바꿨어요`)}
+  else if(!r)x.fail=[`${isAct(a)?'활동으로는':'슬라이드로는'} ${QT[t][0]} 활동을 만들 수 없어요`,`${NEED[t]}이 있어야 해요. 다른 활동을 골라 주세요.`];
+  else if(x.mode==='add'&&!a.quiz){if(room()<=0)x.fail=['더 추가할 수 없어요','레슨에는 액티비티를 100개까지 넣을 수 있어요.'];else return addAfter(a,r,t,x)}
+  else{const own=!pend;if(own)mark();toQuiz(a,r,t,'pic'in r?r.pic:d.pic);if(own)commit();x.again=x.open=false;x.pick=x.mode=null;say(`${QT[t][0]} 활동으로 바꿨어요`)}
   if(S.sel===i){drawStage();$(x.fail?'.rnb [role=radio][aria-checked=true]':'.rnb .btn')?.focus({preventScroll:true})}redrawThumb(a);const m=$(`.act[data-id="${i}"] .act-meta b`);if(m)m.textContent=a.type},1600)}
+/* 원본은 그대로 두고 바로 다음에 새 활동을 넣는다. 되돌릴 원본이 제자리에 있으므로 added로 표시해 되돌리기를 감춘다 */
+function putAfter(a,r,t){const n=withIds([structuredClone(a)])[0];toQuiz(n,r,t,'pic'in r?r.pic:a.src.pic);n.added=true;S.acts.splice(S.acts.indexOf(a)+1,0,n);return n}
+function addAfter(a,r,t,x){const own=!pend,here=S.sel===a.id;if(own)mark();const n=putAfter(a,r,t);
+ if(here){S.sel=n.id;S.el=null}if(own)commit();Object.assign(x,{open:false,mode:null,pick:null});
+ if(here){render();$('.rnb .btn')?.focus({preventScroll:true})}else{drawList([n.id]);const no=$('.stage-no');if(no)no.textContent=S.acts.indexOf(cur())+1}
+ const m=`${S.acts.indexOf(a)+1}번 다음에 ${QT[t][0]} 활동을 추가했어요`;toast(m);say(m)}
 document.addEventListener('focusin',e=>{if(e.target.dataset?.q)mark()});
 document.addEventListener('focusout',e=>{if(e.target.dataset?.q)commit()});
 document.addEventListener('input',e=>{const p=e.target.dataset?.q;if(!p)return;const a=cur(),k=p.split('.'),l=k.pop(),o=k.reduce((v,n)=>v[n],a.quiz);
@@ -946,12 +1005,14 @@ document.addEventListener('input',e=>{const p=e.target.dataset?.q;if(!p)return;c
 document.addEventListener('keydown',e=>{if(e.target.dataset?.q&&(e.key==='Enter'||e.key==='Escape')){e.preventDefault();e.target.blur()}});
 
 /* ───────── 5. 추가하기 모달 ───────── */
-const CATS=[['General','layout','#204CFF',['Text Only','Text & Text','Media','Text Top','Media Middle','Media Top','Media Left','Media Right','Blank']],['Embed','embed','#00C9FF',['Web Viewer','YouTube','Document']],['Quiz','quiz','#FF00C1',['True or False','Multiple Choice','Short Answer','Fill in the Blank','Matching','Open-Ended','Sequencing','Sorting']],['Discussion','talk','#08C431',['Agree/Disagree','Opinion Scale','Traffic Light','Vote']],['Idea Board','idea','#FFE01E',['Brainstorming','Whiteboard','Ideas']],['Games','game','#FF5800',['Word Grid','Word Scramble','Match Pairs','Order Words','Order Sentences','Meteor Smash','True/False','Fill-in Show','Picture Guess']]];
+const CATS=[['일반','layout','#204CFF',['텍스트만','텍스트 & 텍스트','이미지','텍스트 위','이미지 가운데','이미지 위','이미지 왼쪽','이미지 오른쪽','빈 칸']],['임베드','embed','#00C9FF',['웹 뷰어','유튜브','문서','사운드']],...KIND3.map(([n,l],i)=>[n,['quiz','talk','idea'][i],'',['tf','mc','sa','fb','mt','op','sq','st','ad','os','tl','vt','bs','wb'].filter(k=>l.includes(k)).map(k=>QT[k][0])]),['게임','game','#FF5800',['단어 격자','단어 섞기','짝 맞추기','단어 순서 맞추기','문장 순서 맞추기','운석 충돌','참/거짓','빈칸 채우기 쇼','그림 맞추기']]];
+/* 게임의 참/거짓은 퀴즈의 참/거짓과 이름만 같다. */
+const GAME=5,typeIcon=t=>(S.cat!==GAME&&(ICON[t]||ICON[keyOf(t)]))||`<i style="--c:${CATS[S.cat][2]}"></i>`;
 function openModal(view,from){S.view=view;S.from=from;drawModal();const m=$('#modal');if(!m.open)m.showModal();fitThumbs(m);if(view==='choose')playArt(m)}
 const xbtn=`<button class="icon-btn" data-a="close" aria-label="닫기">${ic('x')}</button>`;
 function drawModal(){const m=$('#modal');
  if(S.view==='choose')m.innerHTML=`<div class="m-head"><h2 id="m-title">무엇을 추가할까요?</h2>${xbtn}</div><div class="m-body pick-body">${pptCard('modal')}${opts('modal')}</div>`;
- else if(S.view==='add')m.innerHTML=`<div class="m-head">${S.from==='modal'?`<button class="icon-btn" data-a="m-back" aria-label="선택 화면으로 돌아가기">${ic('back')}</button>`:''}<h2 id="m-title">직접 만들기</h2>${xbtn}</div><div class="m-body"><div class="tabs" role="tablist"><button role="tab" data-a="tab" data-v="add" aria-selected="${S.tab==='add'}">Add</button><button role="tab" data-a="tab" data-v="store" aria-selected="${S.tab==='store'}">My Storage</button></div>${S.tab==='add'?`<div class="add"><div class="cats">${CATS.map((c,i)=>`<button data-a="cat" data-v="${i}" aria-pressed="${i===S.cat}">${ic(c[1])}${c[0]}</button>`).join('')}</div><div class="types">${CATS[S.cat][3].map(t=>`<button data-a="add-type" data-v="${esc(t)}"><i style="--c:${CATS[S.cat][2]}"></i>${esc(t)}</button>`).join('')}</div></div>`:`<ul class="store"><li><b>What does the Moon look like?</b><span>22 Activity</span></li><li><b>물질의 용해와 용액</b><span>10 Activity</span></li><li><b>인공지능</b><span>10 Activity</span></li></ul>`}</div>`;
+ else if(S.view==='add')m.innerHTML=`<div class="m-head">${S.from==='modal'?`<button class="icon-btn" data-a="m-back" aria-label="선택 화면으로 돌아가기">${ic('back')}</button>`:''}<h2 id="m-title">직접 만들기</h2>${xbtn}</div><div class="m-body"><div class="tabs" role="tablist"><button role="tab" data-a="tab" data-v="add" aria-selected="${S.tab==='add'}">추가</button><button role="tab" data-a="tab" data-v="store" aria-selected="${S.tab==='store'}">나의 드라이브</button></div>${S.tab==='add'?`<div class="add"><div class="cats">${CATS.map((c,i)=>`<button data-a="cat" data-v="${i}" aria-pressed="${i===S.cat}" ${i===GAME?'disabled':''}>${ic(c[1])}${c[0]}</button>`).join('')}</div><div class="types">${CATS[S.cat][3].map(t=>`<button data-a="add-type" data-v="${esc(t)}">${typeIcon(t)}${esc(t)}</button>`).join('')}</div></div>`:`<ul class="store"><li><b>달은 어떻게 생겼나요?</b><span>활동 22개</span></li><li><b>물질의 용해와 용액</b><span>활동 10개</span></li><li><b>인공지능</b><span>활동 10개</span></li></ul>`}</div>`;
  else drawConv()}
 function drawConv(){const j=S.job,m=$('#modal'),n=j.deck.length;
  m.innerHTML=`<div class="m-head"><h2 id="m-title">${j.fail?'가져오기를 멈췄어요':'슬라이드를 가져오는 중이에요'}</h2><button class="icon-btn" data-a="cancel" aria-label="가져오기 그만두기">${ic('x')}</button></div><div class="m-body conv">
@@ -983,7 +1044,7 @@ function check(f){
 const over=f=>fail(f,`레슨에는 액티비티를 100개까지 넣을 수 있어요. 지금 ${Math.max(0,room())}장을 더 넣을 수 있어요`);
 function convert(f){stopJob();S.err=null;S.newSeen=true;
  const m=$('#modal');S.from=m.open?'modal':'empty';S.view='conv';
- S.job={file:f,deck:withIds(f.deck()).map((a,i)=>({...a,type:'Document',doc:true,src:(f.deck===waterDeck?WATER:FRAC)[i]})),i:0,fail:false,net:f.net,done:false,timer:0};
+ S.job={file:f,deck:withIds(f.deck()).map((a,i)=>({...a,type:'문서',doc:true,src:(f.deck===waterDeck?WATER:FRAC)[i]})),i:0,fail:false,net:f.net,done:false,timer:0};
  drawConv();if(!m.open)m.showModal();$('.m-foot [data-a=cancel]',m).focus();say('슬라이드를 가져오는 중이에요');tick(S.job)}
 function tick(j){clearTimeout(j.timer);j.timer=setTimeout(()=>{if(S.job!==j||j.done)return;
  if(j.net&&j.i===5){j.fail=true;j.net=false;drawConv();$('[data-a=retry]').focus();return}
@@ -1084,25 +1145,27 @@ const A={
  file(b){const f=(b.dataset.d?DRIVE:FILES)[b.dataset.v];$('#picker').close();check(f)},
  close(b){b.closest('dialog').close()},'m-back'(){S.view='choose';drawModal();$('[data-a=add]',$('#modal')).focus()},
  tab(b){S.tab=b.dataset.v;drawModal();$(`[data-a=tab][data-v=${S.tab}]`).focus()},cat(b){S.cat=+b.dataset.v;drawModal();$(`[data-a=cat][data-v="${S.cat}"]`).focus()},
- 'add-type'(b){const t=b.dataset.v,gen=S.cat===0;mark();const a=withIds([{mine:true,type:gen?'':t,els:t==='Blank'?[]:[T(150,gen?250:120,900,'Enter Directly',64,{bold:true,align:'center'})]}])[0];const at=S.sel?S.acts.findIndex(x=>x.id===S.sel)+1:S.acts.length;S.acts.splice(at,0,a);S.sel=a.id;S.el=null;commit();$('#modal').close();render()},
+ 'add-type'(b){const t=b.dataset.v,gen=S.cat===0;mark();const a=withIds([{mine:true,...(S.cat===GAME?{game:true}:{}),type:gen?'':t,els:t==='빈 칸'?[]:[T(150,gen?250:120,900,'Enter Directly',64,{bold:true,align:'center'})]}])[0];const at=S.sel?S.acts.findIndex(x=>x.id===S.sel)+1:S.acts.length;S.acts.splice(at,0,a);S.sel=a.id;S.el=null;commit();$('#modal').close();render()},
  cancel:cancelJob,retry,
  select:b=>selectAct(b.closest('.act').dataset.id),
  more(b){$('.menu')?.remove();const r=b.getBoundingClientRect(),m=document.createElement('div');m.className='menu';m.style.left=r.right+8+'px';m.style.top=Math.min(r.top,innerHeight-100)+'px';m.innerHTML=`<button data-a="a-dup">${ic('dup')}복제</button><button data-a="a-del">${ic('del')}삭제</button>`;document.body.append(m);$('button',m).focus()},
  'a-dup'(){$('.menu').remove();if(room()<=0)return toast('레슨에는 액티비티를 100개까지 넣을 수 있어요');mark();const a=cur(),c=withIds([structuredClone(a)])[0];S.acts.splice(S.acts.indexOf(a)+1,0,c);S.sel=c.id;S.el=null;commit();render()},
  'a-del'(){$('.menu').remove();mark();const i=S.acts.indexOf(cur());S.acts.splice(i,1);S.sel=(S.acts[i]||S.acts[i-1])?.id||null;S.el=null;if(!S.acts.length)S.result=null;commit();render()},
  goto(b){S.result=null;drawResult();selectAct(b.dataset.act);$('#acts .on .thumb')?.focus()},
- grid(b){endEdit();if(Object.values(S.qm).some(x=>x.busy))return toast('활동 바꾸기가 끝나면 열 수 있어요');S.grid=true;S.acc=new Set([0]);S.el=null;S.gt=null;S.pk.clear();S.gl=null;if(b.dataset.v&&cur()&&canPick(cur())){S.pk.add(S.sel);S.gl=S.sel}render();$(`.gc[data-id="${S.sel}"]`)?.scrollIntoView({block:'nearest'});$('[data-a=g-exit]').focus()},
+ grid(b){endEdit();if(Object.values(S.qm).some(x=>x.busy))return toast('활동 만들기가 끝나면 열 수 있어요');S.gm=b.dataset.v&&qs().mode||null;S.grid=true;S.acc=new Set([0]);S.el=null;S.gt=null;S.pk.clear();S.gl=null;if(b.dataset.v&&cur()&&canPick(cur())){S.pk.add(S.sel);S.gl=S.sel}render();$(`.gc[data-id="${S.sel}"]`)?.scrollIntoView({block:'nearest'});$('[data-a=g-exit]').focus()},
  'g-exit':leaveGrid,'g-ck'(b,e){pickGrid(b.closest('.gc').dataset.id,e.shiftKey)},
  'g-open'(b,e){const i=b.closest('.gc').dataset.id;if(S.pk.size)return pickGrid(i,e.shiftKey);S.sel=i;S.grid=false;render();$('#acts .on .thumb')?.focus()},
  'g-all'(){S.acts.filter(a=>canPick(a)&&isSlide(a)).slice(0,LIMIT).forEach(a=>S.pk.size<LIMIT&&S.pk.add(a.id));drawGrid();drawSide();say(`${S.pk.size}장을 골랐어요`)},'g-none'(){S.pk.clear();S.gl=null;drawGrid();drawSide();($('[data-a=g-all]')||$('[data-a=g-exit]')).focus()},
  'g-type'(b){S.gt=b.dataset.v;drawSide();$(`.qt[data-v=${S.gt}]`).focus({preventScroll:true})},'g-go':goBatch,'g-stop'(){endBatch(true)},
- 'g-goto'(b){$('#rdlg').close();S.sel=b.dataset.act;S.grid=false;render();$('#acts .on .thumb')?.focus()},'g-retry'(){$('#rdlg').close();S.left.forEach(i=>S.pk.add(i));drawGrid();drawSide();$('.acc')?.focus()},
+ 'g-goto'(b){$('#rdlg').close();S.sel=b.dataset.act;S.grid=false;render();$('#acts .on .thumb')?.focus()},'g-mode'(b){const was=S.gm;S.gm=b.dataset.v||null;S.gt=null;S.acc=new Set([0]);drawSide();$(S.gm?'.q-m':`.md [data-v=${was}]`)?.focus({preventScroll:true})},
+ 'g-retry'(){$('#rdlg').close();S.gm=S.leftM;S.left.forEach(i=>S.pk.add(i));drawGrid();drawSide();$('.acc')?.focus()},
  acc(b){const i=+b.dataset.v;S.acc.has(i)?S.acc.delete(i):S.acc.add(i);drawSide();const n=$(`.acc[data-v="${i}"]`);n.focus({preventScroll:true});n.closest('.qg').scrollIntoView({block:'nearest'})},
- 'q-open'(){S.acc.clear();endEdit();S.el=null;qs().open=true;loadRec();drawStage();$('.q-x').focus({preventScroll:true})},'q-close'(){Object.assign(qs(),{open:false,pick:null,fail:null});drawStage();$('.to-q')?.focus()},
+ 'q-open'(){S.acc.clear();endEdit();S.el=null;Object.assign(qs(),{open:true,mode:null,pick:null,fail:null});drawStage();$('.q-x').focus({preventScroll:true})},'q-mode'(b){const was=qs().mode;Object.assign(qs(),{mode:b.dataset.v||null,pick:null,fail:null});S.acc.clear();if(b.dataset.v)loadRec();drawSide();$(b.dataset.v?'.q-m':`.md [data-v=${was}]`)?.focus({preventScroll:true})},
+ 'q-close'(){Object.assign(qs(),{open:false,mode:null,pick:null,fail:null});drawStage();$('.to-q')?.focus()},
  'q-pick'(b){const x=qs();x.pick=b.dataset.v;x.fail=null;drawSide();$(`${b.dataset.rec?'.recs':'.qg'} .qt[data-v=${x.pick}]`).focus({preventScroll:true})},'q-go':convertQuiz,
  'q-cancel'(){const x=qs();clearTimeout(x.timer);x.busy=false;drawStage();say('취소했어요')},
  'q-again'(){S.acc.clear();Object.assign(qs(),{again:true,pick:null,fail:null});loadRec();drawSide()},'q-back'(){qs().again=false;qs().fail=null;drawSide()},
- 'q-revert'(){mark();const a=cur();const was=a.act0;delete a.quiz;delete a.gen;delete a.act0;a.type=a.doc?'Document':was||'';commit();Object.assign(qs(),{again:false,open:false,pick:null,fail:null});render();toast((was?'원래 활동으로':'원본 슬라이드로')+' 되돌렸어요. 실행 취소를 누르면 바꾼 활동이 다시 나와요')},
+ 'q-revert'(){mark();const a=cur();const was=a.act0;delete a.quiz;delete a.gen;delete a.act0;a.type=a.doc?'문서':was||'';commit();Object.assign(qs(),{again:false,open:false,mode:null,pick:null,fail:null});render();toast((was?'원래 활동으로':'원본 슬라이드로')+' 되돌렸어요. 실행 취소를 누르면 바꾼 활동이 다시 나와요')},
  'q-ans'(b){const q=cur().quiz;mark();q.a=+b.dataset.v;commit();drawStage();redrawThumb(cur())},
  'r-ok'(){S.result=null;drawResult();drawStage();$('#acts .on .thumb')?.focus()},
  'r-undo'(){endEdit();S.result.edited?ask(`가져온 ${S.result.ids.length}장을 모두 지울까요?\n고친 내용도 함께 사라져요.`,'모두 지우기',undoImport):undoImport()},
@@ -1140,7 +1203,7 @@ addEventListener('drop',e=>{e.preventDefault();depth=0;const z=dropZone();hint(f
 function playArt(r=document){const a=$('.art',r);if(!a)return;setTimeout(()=>a.classList.add('play'),500);setTimeout(()=>a.classList.remove('play'),4500)}
 $('#demo-t').onclick=()=>{const p=$('#demo-p');p.hidden=!p.hidden;$('#demo-t').setAttribute('aria-expanded',!p.hidden)};
 $('#demo-reset').onclick=()=>{S.driveOff=false;$('#drive-off').checked=false;start($('[name=st]:checked').value);playArt()};
-/* ───────── 9. 교사 수업 화면: Start Teaching을 누르면 지금 레슨을 1번부터 보여 준다 ─────────
+/* ───────── 9. 교사 수업 화면: 수업 시작을 누르면 지금 레슨을 1번부터 보여 준다 ─────────
    실제 제품의 Interaction 화면을 재현한다. 참여 범위 고르기(Choose Access Type)는 건너뛴다 */
 Object.assign(P,{left:'<path d="m15 5-7 7 7 7"/>',right:'<path d="m9 5 7 7-7 7"/>',upper:'<path d="m5 15 7-7 7 7"/>',view:'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="m10 10 2-2 2 2m-4 4 2 2 2-2"/>',exit:'<path d="M18 8V3H6v18h12v-5M11 12h10m-3-3 3 3-3 3"/>',point:'<path d="m5 4 14 6-6 2.500L10.500 19Z"/>',draw:'<path d="M4 15c3-6 7-10 8-8s-5 8-3 9 5-6 7-5-3 5-1 6 3-1 5-3"/>',man:'<circle cx="12" cy="7.500" r="4"/><path d="M4.500 21c0-9 15-9 15 0"/>'});
 const TC={i:0,code:'',run:{}};
@@ -1153,11 +1216,11 @@ function askHtml(a){const q=structuredClone(a.quiz),t=q.type,turn=l=>l.map((_,i)
  if(t==='st'){const n=Math.max(...q.g.map(g=>g.i.length)),l=[];for(let k=0;k<n;k++)q.g.forEach(g=>{if(g.i[k]!=null)l.push(g.i[k])});q.g.forEach(g=>g.i=[]);pool=`<div class="pool">${l.map(v=>`<span>${esc(v)}</span>`).join('')}</div>`}
  return quizHtml({...a,quiz:q}).replace('class="qz ','class="qz asking ').replace(/<div class="anb">[\s\S]*?<\/div>/,'<div class="anb wait">학생이 여기에 답을 써요</div>').replace('<div class="gps">',()=>pool+'<div class="gps">')}
 const teachHtml=a=>!a.quiz?a.els.map(e=>elHtml(e,e.k==='m')).join(''):TC.run[a.id]==='shown'?quizHtml(a):askHtml(a);
-function startTeach(){if(S.batch||Object.values(S.qm).some(x=>x.busy))return toast('활동 바꾸기가 끝나면 시작할 수 있어요');
+function startTeach(){if(S.batch||Object.values(S.qm).some(x=>x.busy))return toast('활동 만들기가 끝나면 시작할 수 있어요');
  endEdit();stopPlay();Object.assign(TC,{i:0,code:String(1000+Math.floor(Math.random()*9000)),run:{}});const d=$('#teach');
  d.innerHTML=`<div class="t-stage" id="t-stage"></div>
- <button class="pill t-code" data-a="stub" data-n="Access Code 크게 보기가"><span>Access Code</span>${TC.code}${ic('full')}</button>
- <div class="t-top"><button class="pill" data-a="stub" data-n="Instructor View가" aria-label="Instructor View"><span>Instructor View</span>${ic('view')}</button><button class="pill" data-a="t-end" aria-label="End Lesson"><span>End Lesson</span>${ic('exit')}</button></div>
+ <button class="pill t-code" data-a="stub" data-n="접근 코드 크게 보기가"><span>접근 코드</span>${TC.code}${ic('full')}</button>
+ <div class="t-top"><button class="pill" data-a="stub" data-n="교사 뷰가" aria-label="교사 뷰"><span>교사 뷰</span>${ic('view')}</button><button class="pill" data-a="t-end" aria-label="수업 종료"><span>수업 종료</span>${ic('exit')}</button></div>
  <button class="pill t-arr l" data-a="t-prev" aria-label="이전 슬라이드">${ic('left')}</button><button class="pill t-arr r" data-a="t-next" aria-label="다음 슬라이드">${ic('right')}</button>
  <div class="pill t-pg"><button data-a="t-prev" aria-label="이전 슬라이드">${ic('left')}</button><b id="t-no" role="status"></b><button data-a="t-next" aria-label="다음 슬라이드">${ic('right')}</button></div>
  <div class="pill t-tool"><button class="on" aria-label="선택 도구" aria-pressed="true">${ic('point')}</button><button data-a="stub" data-n="펜 도구가" aria-label="펜">${ic('draw')}</button><button data-a="stub" data-n="Tool Kit이" aria-label="Tool Kit">${ic('upper')}</button></div>
@@ -1173,7 +1236,7 @@ function drawGo(){const a=S.acts[TC.i],r=TC.run[a.id],t=!(a.quiz||isAct(a))?'':!
 function fitTeach(){const g=$('#t-stage');if(!g)return;const W=innerWidth,H=innerHeight,s=Math.min((W-(W>720?144:24))/1200,(H-148)/675);
  g.style.cssText=`width:${1200*s}px;height:${675*s}px;left:${(W-1200*s)/2}px;top:${68+(H-148-675*s)/2}px`;g.firstElementChild.style.transform=`scale(${s})`}
 const moveTeach=k=>{const i=TC.i+k;if(i<0||i>=S.acts.length)return;TC.i=i;drawTeach()};
-const endTeach=()=>ask('수업을 끝낼까요?\n편집 화면으로 돌아가요.','수업 끝내기',()=>$('#teach').close());
+const endTeach=()=>ask('수업을 끝낼까요?\n편집 화면으로 돌아가요.','수업 종료',()=>$('#teach').close());
 Object.assign(A,{teach:startTeach,'t-prev':()=>moveTeach(-1),'t-next':()=>moveTeach(1),'t-end':endTeach,
  't-go'(){const a=S.acts[TC.i],r=TC.run[a.id];TC.run[a.id]=!r?'on':r==='on'?'end':'shown';
   if(r==='end')drawTeach();else drawGo();
