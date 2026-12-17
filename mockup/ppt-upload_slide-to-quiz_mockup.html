@@ -1240,7 +1240,7 @@ const endTeach=()=>ask('수업을 끝낼까요?\n편집 화면으로 돌아가�
 Object.assign(A,{teach:startTeach,'t-prev':()=>moveTeach(-1),'t-next':()=>moveTeach(1),'t-end':endTeach,
  't-go'(){const a=S.acts[TC.i],r=TC.run[a.id];TC.run[a.id]=!r?'on':r==='on'?'end':'shown';
   if(r==='end')drawTeach();else drawGo();
-  if(r==='on')toast('응답을 마감했어요. 목업이라 학생 응답 결과는 나오지 않아요');($('.t-go')||$('.t-arr.r:enabled')||$('.t-arr.l:enabled')||$('[data-a=t-end]'))?.focus()}});
+  if(r==='on')toast('응답을 마감했어요');($('.t-go')||$('.t-arr.r:enabled')||$('.t-arr.l:enabled')||$('[data-a=t-end]'))?.focus()}});
 $('#teach').addEventListener('cancel',e=>{e.preventDefault();endTeach()});
 $('#teach').addEventListener('close',()=>{stopPlay();$('#teach').innerHTML='';$('[data-a=teach]')?.focus()});
 document.addEventListener('keydown',e=>{if(!$('#teach').open||$('#confirm').open||e.target.matches?.('input,select'))return;
